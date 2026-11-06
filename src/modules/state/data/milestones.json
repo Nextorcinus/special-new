@@ -703,7 +703,7 @@
 		{
 			"days": 800,
 			"name": "Gen 11 Heroes",
-			"details": ["New generation 11 heroes coming soon"],
+			"details": ["New generation 11 heroes released"],
 			"cards": [
 				{
 					"type": "hero",
@@ -731,7 +731,7 @@
 		{
 			"days": 880,
 			"name": "Gen 12 Heroes",
-			"details": ["New generation 12 heroes coming soon"],
+			"details": ["New generation 12 heroes released"],
 			"cards": [
 				{
 					"type": "hero",
@@ -759,7 +759,7 @@
 		{
 			"days": 960,
 			"name": "Gen 13 Heroes",
-			"details": ["New generation 13 heroes coming soon"],
+			"details": ["New generation 13 heroes released"],
 			"cards": [
 				{
 					"type": "hero",
@@ -781,6 +781,118 @@
 					"image": "vulcanus.webp",
 					"folder": "heroes",
 					"acquisition": ["Lucky_Wheel"]
+				}
+			]
+		},
+		{
+			"days": 1040,
+			"name": "Gen 14 Heroes",
+			"details": ["New generation 14 heroes released"],
+			"cards": [
+				{
+					"type": "hero",
+					"name": "Elif",
+					"image": "elif.webp",
+					"folder": "heroes",
+					"acquisition": ["Lucky_Wheel"]
+				},
+				{
+					"type": "hero",
+					"name": "Dominic",
+					"image": "dominic.webp",
+					"folder": "heroes",
+					"acquisition": ["HOC", "KOI", "SVS"]
+				},
+				{
+					"type": "hero",
+					"name": "Cara",
+					"image": "cara.webp",
+					"folder": "heroes",
+					"acquisition": ["HOH"]
+				}
+			]
+		},
+		{
+			"days": 1130,
+			"name": "Gen 15 Heroes",
+			"details": ["New generation 15 heroes released"],
+			"cards": [
+				{
+					"type": "hero",
+					"name": "Hank",
+					"image": "hank.png",
+					"folder": "heroes",
+					"acquisition": ["HOH"]
+				},
+				{
+					"type": "hero",
+					"name": "Estrella",
+					"image": "estrella.png",
+					"folder": "heroes",
+					"acquisition": ["Lucky_Wheel"]
+				},
+				{
+					"type": "hero",
+					"name": "Viveca",
+					"image": "viveca.png",
+					"folder": "heroes",
+					"acquisition": ["HOC", "KOI", "SVS"]
+				}
+			]
+		},
+		{
+			"days": 1220,
+			"name": "Gen 16 Heroes",
+			"details": ["New generation 16 heroes released"],
+			"cards": [
+				{
+					"type": "hero",
+					"name": "Seigel",
+					"image": "seigel.png",
+					"folder": "heroes",
+					"acquisition": ["HOC", "KOI", "SVS"]
+				},
+				{
+					"type": "hero",
+					"name": "Ulsar",
+					"image": "ulsar.png",
+					"folder": "heroes",
+					"acquisition": ["HOH"]
+				},
+				{
+					"type": "hero",
+					"name": "Aisling",
+					"image": "aisling.png",
+					"folder": "heroes",
+					"acquisition": ["Lucky_Wheel"]
+				}
+			]
+		},
+		{
+			"days": 1310,
+			"name": "Gen 17 Heroes",
+			"details": ["New generation 17 heroes released"],
+			"cards": [
+				{
+					"type": "hero",
+					"name": "Aiden",
+					"image": "aiden.png",
+					"folder": "heroes",
+					"acquisition": ["Lucky_Wheel"]
+				},
+				{
+					"type": "hero",
+					"name": "Bertha",
+					"image": "bertha.png",
+					"folder": "heroes",
+					"acquisition": ["HOC", "KOI", "SVS"]
+				},
+				{
+					"type": "hero",
+					"name": "Eleanor",
+					"image": "eleanor.png",
+					"folder": "heroes",
+					"acquisition": ["HOH"]
 				}
 			]
 		}
