@@ -72,7 +72,7 @@ export default function RfcCurrentTier({ tier }: RfcCurrentTierProps) {
 
 					<div className="mt-2 flex items-center justify-end gap-2">
 						<img
-							src="/icons/crystal.png"
+							src="/icons/crystal.webp"
 							alt=""
 							aria-hidden="true"
 							className="size-5 shrink-0 object-contain sm:size-6"
@@ -160,7 +160,7 @@ export default function RfcCurrentTier({ tier }: RfcCurrentTierProps) {
 					<div className="flex items-center gap-2">
 						<div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--sl-surface)]">
 							<img
-								src="/icons/crystal.png"
+								src="/icons/crystal.webp"
 								alt=""
 								aria-hidden="true"
 								className="size-4 object-contain"
@@ -174,7 +174,7 @@ export default function RfcCurrentTier({ tier }: RfcCurrentTierProps) {
 
 					<div className="mt-3 flex items-center gap-2">
 						<img
-							src="/icons/crystal.png"
+							src="/icons/crystal.webp"
 							alt=""
 							aria-hidden="true"
 							className="size-6 shrink-0 object-contain"
@@ -203,7 +203,7 @@ export default function RfcCurrentTier({ tier }: RfcCurrentTierProps) {
 
 					<div className="mt-3 flex items-center gap-2">
 						<img
-							src="/icons/crystal.png"
+							src="/icons/crystal.webp"
 							alt=""
 							aria-hidden="true"
 							className="size-6 shrink-0 object-contain"
