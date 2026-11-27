@@ -28,7 +28,7 @@ function StateMilestoneItem({ card }: { card: MilestoneCard }) {
 						{card.acquisition.map((method) => (
 							<Image
 								key={method}
-								src={`/icons/${method}.png`}
+								src={`/icons/${method}.webp`}
 								alt={method}
 								width={22}
 								height={22}

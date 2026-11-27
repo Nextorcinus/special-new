@@ -84,7 +84,7 @@ export default function WidgetResult({
 				{
 					id: "widget-stone",
 					label: "Widget Exclusive Items",
-					icon: "/category/widget.png",
+					icon: "/category/widget.webp",
 					value: formatNumber(widgetStone),
 				},
 			],
@@ -96,7 +96,7 @@ export default function WidgetResult({
 				{
 					id: "level-range",
 					label: "Level",
-					icon: "/icons/levelup.png",
+					icon: "/icons/levelup.webp",
 					value: `${formatLevel(
 						result.fromLevel,
 					)} → ${formatLevel(result.toLevel)}`,
@@ -106,14 +106,14 @@ export default function WidgetResult({
 					label: "Skill Type",
 					icon:
 						result.type === "exploration"
-							? "/icons/exploration.png"
-							: "/icons/expedition.png",
+							? "/icons/exploration.webp"
+							: "/icons/expedition.webp",
 					value: skillType,
 				},
 				{
 					id: "widget-value",
 					label: "Widget Bonus",
-					icon: "/icons/bonus.png",
+					icon: "/icons/bonus.webp",
 					value: formatPercent(result.value),
 				},
 			],
@@ -127,8 +127,8 @@ export default function WidgetResult({
 					label: result.skill,
 					icon:
 						result.type === "exploration"
-							? "/icons/exploration.png"
-							: "/icons/expedition.png",
+							? "/icons/exploration.webp"
+							: "/icons/expedition.webp",
 					value: formatPercent(result.value),
 				},
 			],
@@ -140,7 +140,7 @@ export default function WidgetResult({
 			<CalculatorResult
 				title={title}
 				categoryTitle={category?.title ?? "Widget"}
-				categoryIcon={category?.icon ?? "/category/widget.png"}
+				categoryIcon={category?.icon ?? "/category/widget.webp"}
 				name={result.heroName}
 				subtitle={[`GEN ${result.generation}`, status]
 					.filter(Boolean)

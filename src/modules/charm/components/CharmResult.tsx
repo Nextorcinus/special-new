@@ -1,9 +1,8 @@
 "use client";
 
 import { Plus } from "lucide-react";
-
-import CalculatorResult from "@/components/calculator/CalculatorResult";
 import CalculationComplete from "@/components/calculator/CalculationComplete";
+import CalculatorResult from "@/components/calculator/CalculatorResult";
 import {
 	formatNumber,
 	useCompareResources,
@@ -14,10 +13,7 @@ import { RESOURCES } from "@/config/resources";
 
 import type { CalculationHistoryItem } from "@/features/inventory/store/history/types";
 
-import type {
-	CharmCalculationResult,
-	CharmFormValues,
-} from "../type";
+import type { CharmCalculationResult, CharmFormValues } from "../type";
 import { CHARM_STAT_LABEL_MAP } from "../type";
 
 type CharmHistoryItem = CalculationHistoryItem<
@@ -91,9 +87,7 @@ function toNumber(value: unknown): number {
 	if (typeof value === "string") {
 		const normalized = value.trim().replace(/,/g, "");
 
-		const match = normalized.match(
-			/^([0-9]+(?:\.[0-9]+)?)([KMB])?$/i,
-		);
+		const match = normalized.match(/^([0-9]+(?:\.[0-9]+)?)([KMB])?$/i);
 
 		if (!match) {
 			const parsed = Number(normalized);
@@ -133,10 +127,7 @@ function formatResourceAmount(value: unknown): string {
 	return formatNumber(toNumber(value));
 }
 
-function createCompletedResourceItem(
-	key: CharmResourceType,
-	value: unknown,
-) {
+function createCompletedResourceItem(key: CharmResourceType, value: unknown) {
 	const resource = RESOURCES[key];
 
 	return {
@@ -157,9 +148,7 @@ export default function CharmResult({
 	showAddButton = false,
 	onAddItem,
 }: CharmResultProps) {
-	const category = NAVIGATION.find(
-		(item) => item.id === "charm",
-	);
+	const category = NAVIGATION.find((item) => item.id === "charm");
 
 	const resources = result.resources ?? {
 		Guide: 0,
@@ -168,8 +157,7 @@ export default function CharmResult({
 	};
 
 	const troopType =
-		result.stats?.troopType ??
-		CHARM_STAT_LABEL_MAP[result.type];
+		result.stats?.troopType ?? CHARM_STAT_LABEL_MAP[result.type];
 
 	const stats = result.stats ?? {
 		troopType,
@@ -186,23 +174,13 @@ export default function CharmResult({
 		healthIncrease: 0,
 	};
 
-	const { createResourceItem } =
-		useCompareResources(resources);
+	const { createResourceItem } = useCompareResources(resources);
 
 	const resourceItems = completed
 		? [
-				createCompletedResourceItem(
-					"Guide",
-					resources.Guide,
-				),
-				createCompletedResourceItem(
-					"Design",
-					resources.Design,
-				),
-				createCompletedResourceItem(
-					"Jewel",
-					resources.Jewel,
-				),
+				createCompletedResourceItem("Guide", resources.Guide),
+				createCompletedResourceItem("Design", resources.Design),
+				createCompletedResourceItem("Jewel", resources.Jewel),
 			]
 		: [
 				createResourceItem("Guide"),
@@ -214,9 +192,7 @@ export default function CharmResult({
 		{
 			id: "required-resources",
 			title: "Required Resources",
-			tutorialTarget: completed
-				? undefined
-				: "bag-compare-result",
+			tutorialTarget: completed ? undefined : "bag-compare-result",
 			items: resourceItems,
 		},
 		{
@@ -226,26 +202,20 @@ export default function CharmResult({
 				{
 					id: "lethality",
 					label: "Lethality",
-					icon: "/icons/lethality.png",
-					value: formatStat(
-						stats.lethalityIncrease,
-					),
+					icon: "/icons/lethality.webp",
+					value: formatStat(stats.lethalityIncrease),
 				},
 				{
 					id: "health",
 					label: "Health",
-					icon: "/icons/health.png",
-					value: formatStat(
-						stats.healthIncrease,
-					),
+					icon: "/icons/health.webp",
+					value: formatStat(stats.healthIncrease),
 				},
 				{
 					id: "power-increase",
 					label: "Power",
-					icon: "/icons/power.png",
-					value: formatPower(
-						stats.powerIncrease,
-					),
+					icon: "/icons/power.webp",
+					value: formatPower(stats.powerIncrease),
 				},
 			],
 		},
@@ -256,16 +226,14 @@ export default function CharmResult({
 				{
 					id: "valeria-level",
 					label: `Valeria Lv.${result.valeriaLevel}`,
-					icon: "/icons/valeria.png",
+					icon: "/icons/valeria.webp",
 					value: `+${result.valeriaBonus}%`,
 				},
 				{
 					id: "valeria-svs",
 					label: "Bonus SvS Points",
-					icon: "/icons/svs.png",
-					value: formatSvs(
-						result.valeriaBonusPoints,
-					),
+					icon: "/icons/svs.webp",
+					value: formatSvs(result.valeriaBonusPoints),
 				},
 			],
 		},
@@ -295,26 +263,17 @@ export default function CharmResult({
 			<div
 				className={[
 					"transition-all duration-300",
-					completed
-						? "opacity-65"
-						: "opacity-100",
+					completed ? "opacity-65" : "opacity-100",
 				].join(" ")}
 			>
 				<CalculatorResult
 					title={title}
-					categoryTitle={
-						category?.title ?? "Chief Charm"
-					}
-					categoryIcon={
-						category?.icon ??
-						"/category/chief-charm.png"
-					}
+					categoryTitle={category?.title ?? "Chief Charm"}
+					categoryIcon={category?.icon ?? "/category/chief-charm.webp"}
 					name={result.type}
 					subtitle={`${troopType} • Lv.${result.fromLevel} → Lv.${result.toLevel}`}
 					highlightLabel="SvS Points"
-					highlightValue={formatSvs(
-						result.svsPoints,
-					)}
+					highlightValue={formatSvs(result.svsPoints)}
 					createdAt={history?.createdAt}
 					updatedAt={history?.updatedAt}
 					sections={resultSections}
@@ -344,9 +303,7 @@ export default function CharmResult({
 				>
 					<Plus className="size-5" />
 
-					<span className="text-base font-medium">
-						Add more items
-					</span>
+					<span className="text-base font-medium">Add more items</span>
 				</button>
 			)}
 		</div>

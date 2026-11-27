@@ -20,37 +20,37 @@ const fields: InventoryField[] = [
 		key: "compassGifts",
 		label: "Compass",
 		description: "+10 Affinity",
-		icon: "/icons/compass.png",
+		icon: "/icons/compass.webp",
 	},
 	{
 		key: "fieryHeartGifts",
 		label: "Fiery Heart",
 		description: "+100 Affinity",
-		icon: "/icons/fiery-heart.png",
+		icon: "/icons/fiery-heart.webp",
 	},
 	{
 		key: "sailConquestGifts",
 		label: "Sail of Conquest",
 		description: "+1,000 Affinity",
-		icon: "/icons/sail-of-conquest.png",
+		icon: "/icons/sail-of-conquest.webp",
 	},
 	{
 		key: "generalSigils",
 		label: "General Sigils",
 		description: "Universal Expert Sigils",
-		icon: "/icons/sigils.png",
+		icon: "/icons/sigils.webp",
 	},
 	{
 		key: "booksOfKnowledge",
 		label: "Books of Knowledge",
 		description: "Books of Knowledge",
-		icon: "/icons/books.png",
+		icon: "/icons/books.webp",
 	},
 	{
 		key: "learningSpeedupMinutes",
 		label: "Learning Speedup",
 		description: "Minutes",
-		icon: "/icons/learning_speedup.png",
+		icon: "/icons/learning_speedup.webp",
 	},
 ];
 

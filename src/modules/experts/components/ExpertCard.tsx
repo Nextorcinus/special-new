@@ -34,7 +34,7 @@ export function ExpertCard({
 	onTargetSkillLevelChange,
 	onSkillXpChange,
 }: ExpertCardProps) {
-	const imagePath = expert.image ?? `/experts/${expert.id}.png`;
+	const imagePath = expert.image ?? `/experts/${expert.id}.webp`;
 
 	const relationshipLevel =
 		relationship.targetLevel ?? relationship.currentLevel ?? 0;

@@ -58,8 +58,6 @@ export function ExpertSelector({ generations }: ExpertSelectorProps) {
 
 	return (
 		<div className="space-y-5">
-			
-
 			<div className="space-y-5">
 				{generations.map(({ generation, experts }) => {
 					if (experts.length === 0) {
@@ -110,7 +108,7 @@ export function ExpertSelector({ generations }: ExpertSelectorProps) {
 									>
 										<div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5">
 											<img
-												src={`/experts/${expert.id}.png`}
+												src={`/experts/${expert.id}.webp`}
 												alt={expert.name}
 												className="h-full w-full object-cover"
 											/>

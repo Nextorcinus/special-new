@@ -11,28 +11,28 @@
 						{
 							"type": "hero",
 							"name": "Natalia",
-							"image": "natalia_thumb.png",
+							"image": "natalia_thumb.webp",
 							"folder": "heroes",
 							"acquisition": ["vip"]
 						},
 						{
 							"type": "hero",
 							"name": "Jeronimo",
-							"image": "jeronimo_thumb.png",
+							"image": "jeronimo_thumb.webp",
 							"folder": "heroes",
 							"acquisition": ["HOC", "vip"]
 						},
 						{
 							"type": "hero",
 							"name": "Zinman",
-							"image": "zinman_thumb.png",
+							"image": "zinman_thumb.webp",
 							"folder": "heroes",
 							"acquisition": ["Lucky_Wheel"]
 						},
 						{
 							"type": "hero",
 							"name": "Molly",
-							"image": "molly_thumb.png",
+							"image": "molly_thumb.webp",
 							"folder": "heroes",
 							"acquisition": []
 						}
@@ -44,19 +44,19 @@
 						{
 							"type": "hero",
 							"name": "Sergey",
-							"image": "sergey_thumb.png",
+							"image": "sergey_thumb.webp",
 							"folder": "heroes"
 						},
 						{
 							"type": "hero",
 							"name": "Jessie",
-							"image": "jessie_thumb.png",
+							"image": "jessie_thumb.webp",
 							"folder": "heroes"
 						},
 						{
 							"type": "hero",
 							"name": "Patrick",
-							"image": "patrick_thumb.png",
+							"image": "patrick_thumb.webp",
 							"folder": "heroes"
 						},
 						{
@@ -74,13 +74,13 @@
 						{
 							"type": "hero",
 							"name": "Gina",
-							"image": "gina_thumb.png",
+							"image": "gina_thumb.webp",
 							"folder": "heroes"
 						},
 						{
 							"type": "hero",
 							"name": "Bahiti",
-							"image": "bahiti_thumb.png",
+							"image": "bahiti_thumb.webp",
 							"folder": "heroes"
 						},
 						{
@@ -103,25 +103,25 @@
 						{
 							"type": "hero",
 							"name": "Smith",
-							"image": "smith-thumb.png",
+							"image": "smith-thumb.webp",
 							"folder": "heroes"
 						},
 						{
 							"type": "hero",
 							"name": "Eugene",
-							"image": "eugene-thumb.png",
+							"image": "eugene-thumb.webp",
 							"folder": "heroes"
 						},
 						{
 							"type": "hero",
 							"name": "Charlie",
-							"image": "charlie_thumb.png",
+							"image": "charlie_thumb.webp",
 							"folder": "heroes"
 						},
 						{
 							"type": "hero",
 							"name": "Cloris",
-							"image": "cloris_thumb.png",
+							"image": "cloris_thumb.webp",
 							"folder": "heroes"
 						}
 					]
@@ -164,19 +164,19 @@
 				{
 					"type": "item",
 					"name": "Musk Ox",
-					"image": "musk-ox.png",
+					"image": "musk-ox.webp",
 					"folder": "icons/pets"
 				},
 				{
 					"type": "item",
 					"name": "Artic Wolf",
-					"image": "arctic-wolf.png",
+					"image": "arctic-wolf.webp",
 					"folder": "icons/pets"
 				},
 				{
 					"type": "item",
 					"name": "Cave Hyena",
-					"image": "cave-hyena.png",
+					"image": "cave-hyena.webp",
 					"folder": "icons/pets"
 				}
 			]
@@ -189,19 +189,19 @@
 				{
 					"type": "item",
 					"name": "Crystal 1",
-					"image": "crystal1.png",
+					"image": "crystal1.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Crystal 2",
-					"image": "crystal2.png",
+					"image": "crystal2.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Crystal 3",
-					"image": "crystal3.png",
+					"image": "crystal3.webp",
 					"folder": "icons"
 				}
 			]
@@ -214,13 +214,13 @@
 				{
 					"type": "item",
 					"name": "SvS",
-					"image": "SVS.png",
+					"image": "SVS.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "KOI",
-					"image": "KOI.png",
+					"image": "KOI.webp",
 					"folder": "icons"
 				}
 			]
@@ -233,13 +233,13 @@
 				{
 					"type": "item",
 					"name": "Titan Roc",
-					"image": "titan-roc.png",
+					"image": "titan-roc.webp",
 					"folder": "icons/pets"
 				},
 				{
 					"type": "item",
 					"name": "Giant Tapir",
-					"image": "giant-tapir.png",
+					"image": "giant-tapir.webp",
 					"folder": "icons/pets"
 				}
 			]
@@ -280,13 +280,13 @@
 				{
 					"type": "item",
 					"name": "Giant Elk",
-					"image": "giant-elk.png",
+					"image": "giant-elk.webp",
 					"folder": "icons/pets"
 				},
 				{
 					"type": "item",
 					"name": "Snow Leopard",
-					"image": "snow-leopard.png",
+					"image": "snow-leopard.webp",
 					"folder": "icons/pets"
 				}
 			]
@@ -299,19 +299,19 @@
 				{
 					"type": "item",
 					"name": "Crytal 4",
-					"image": "crystal4.png",
+					"image": "crystal4.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Crytal 4",
-					"image": "crystal5.png",
+					"image": "crystal5.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Crystal Lab",
-					"image": "crystal-laboratory.png",
+					"image": "crystal-laboratory.webp",
 					"folder": "icons"
 				}
 			]
@@ -324,37 +324,37 @@
 				{
 					"type": "item",
 					"name": "Belt Legendary",
-					"image": "T3_3star_belt.png",
+					"image": "T3_3star_belt.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Cap Legendary",
-					"image": "T3_3star_cap.png",
+					"image": "T3_3star_cap.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Coat Legendary",
-					"image": "T3_3star_coat.png",
+					"image": "T3_3star_coat.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Pants Legendary",
-					"image": "T3_3star_pants.png",
+					"image": "T3_3star_pants.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Watch Legendary",
-					"image": "T3_3star_watch.png",
+					"image": "T3_3star_watch.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Weapon Legendary",
-					"image": "T3_3star_weapon.png",
+					"image": "T3_3star_weapon.webp",
 					"folder": "icons"
 				}
 			]
@@ -395,13 +395,13 @@
 				{
 					"type": "item",
 					"name": "Snow Ape",
-					"image": "snow-ape.png",
+					"image": "snow-ape.webp",
 					"folder": "icons/pets"
 				},
 				{
 					"type": "item",
 					"name": "Cave Lion",
-					"image": "cave-lion.png",
+					"image": "cave-lion.webp",
 					"folder": "icons/pets"
 				}
 			]
@@ -418,31 +418,31 @@
 				{
 					"type": "item",
 					"name": "Academy",
-					"image": "war-academy.png",
+					"image": "war-academy.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Fire Crystal Shard",
-					"image": "fire_crystal_shard.png",
+					"image": "fire_crystal_shard.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "infantry_T11",
-					"image": "infantry_T11.png",
+					"image": "infantry_T11.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "lancer_T11",
-					"image": "lancer_T11.png",
+					"image": "lancer_T11.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "marksman_T11",
-					"image": "marksman_T11.png",
+					"image": "marksman_T11.webp",
 					"folder": "icons"
 				}
 			]
@@ -483,13 +483,13 @@
 				{
 					"type": "item",
 					"name": "Iron Rhino",
-					"image": "iron-rhino.png",
+					"image": "iron-rhino.webp",
 					"folder": "icons/pets"
 				},
 				{
 					"type": "item",
 					"name": "Saber-tooth Tiger",
-					"image": "saber-tooth-tiger.png",
+					"image": "saber-tooth-tiger.webp",
 					"folder": "icons/pets"
 				}
 			]
@@ -505,25 +505,25 @@
 				{
 					"type": "item",
 					"name": "Crytal 6",
-					"image": "crystal6.png",
+					"image": "crystal6.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Crytal 7",
-					"image": "crystal7.png",
+					"image": "crystal7.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Crystal 8",
-					"image": "crystal8.png",
+					"image": "crystal8.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Refined Fire Crystal",
-					"image": "rfc.png",
+					"image": "rfc.webp",
 					"folder": "icons"
 				}
 			]
@@ -564,7 +564,7 @@
 				{
 					"type": "item",
 					"name": "Mammoth",
-					"image": "mammoth.png",
+					"image": "mammoth.webp",
 					"folder": "icons/pets"
 				}
 			]
@@ -605,13 +605,13 @@
 				{
 					"type": "item",
 					"name": "Level 9",
-					"image": "lv_9.png",
+					"image": "lv_9.webp",
 					"folder": "icons"
 				},
 				{
 					"type": "item",
 					"name": "Level 10",
-					"image": "lv_10.png",
+					"image": "lv_10.webp",
 					"folder": "icons"
 				}
 			]
@@ -708,21 +708,21 @@
 				{
 					"type": "hero",
 					"name": "Eleonora",
-					"image": "eleonora_gold.png",
+					"image": "eleonora_gold.webp",
 					"folder": "heroes",
 					"acquisition": ["Lucky_Wheel"]
 				},
 				{
 					"type": "hero",
 					"name": "Lloyd",
-					"image": "lloyd.png",
+					"image": "lloyd.webp",
 					"folder": "heroes",
 					"acquisition": ["HOC", "KOI", "SVS"]
 				},
 				{
 					"type": "hero",
 					"name": "Rufus",
-					"image": "rufus.png",
+					"image": "rufus.webp",
 					"folder": "heroes",
 					"acquisition": ["HOH"]
 				}
@@ -820,21 +820,21 @@
 				{
 					"type": "hero",
 					"name": "Hank",
-					"image": "hank.png",
+					"image": "hank.webp",
 					"folder": "heroes",
 					"acquisition": ["HOH"]
 				},
 				{
 					"type": "hero",
 					"name": "Estrella",
-					"image": "estrella.png",
+					"image": "estrella.webp",
 					"folder": "heroes",
 					"acquisition": ["Lucky_Wheel"]
 				},
 				{
 					"type": "hero",
 					"name": "Viveca",
-					"image": "viveca.png",
+					"image": "viveca.webp",
 					"folder": "heroes",
 					"acquisition": ["HOC", "KOI", "SVS"]
 				}
@@ -848,21 +848,21 @@
 				{
 					"type": "hero",
 					"name": "Seigel",
-					"image": "seigel.png",
+					"image": "seigel.webp",
 					"folder": "heroes",
 					"acquisition": ["HOC", "KOI", "SVS"]
 				},
 				{
 					"type": "hero",
 					"name": "Ulsar",
-					"image": "ulsar.png",
+					"image": "ulsar.webp",
 					"folder": "heroes",
 					"acquisition": ["HOH"]
 				},
 				{
 					"type": "hero",
 					"name": "Aisling",
-					"image": "aisling.png",
+					"image": "aisling.webp",
 					"folder": "heroes",
 					"acquisition": ["Lucky_Wheel"]
 				}
@@ -876,21 +876,21 @@
 				{
 					"type": "hero",
 					"name": "Aiden",
-					"image": "aiden.png",
+					"image": "aiden.webp",
 					"folder": "heroes",
 					"acquisition": ["Lucky_Wheel"]
 				},
 				{
 					"type": "hero",
 					"name": "Bertha",
-					"image": "bertha.png",
+					"image": "bertha.webp",
 					"folder": "heroes",
 					"acquisition": ["HOC", "KOI", "SVS"]
 				},
 				{
 					"type": "hero",
 					"name": "Eleanor",
-					"image": "eleanor.png",
+					"image": "eleanor.webp",
 					"folder": "heroes",
 					"acquisition": ["HOH"]
 				}

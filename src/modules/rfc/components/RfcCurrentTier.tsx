@@ -18,54 +18,31 @@ function formatNumber(value: number): string {
 		return "0";
 	}
 
-	return new Intl.NumberFormat("en-US").format(
-		Math.max(0, Math.floor(value)),
-	);
+	return new Intl.NumberFormat("en-US").format(Math.max(0, Math.floor(value)));
 }
 
 function getDiscountCost(cost: number): number {
 	return Math.ceil(cost * DISCOUNT_RATE);
 }
 
-export default function RfcCurrentTier({
-	tier,
-}: RfcCurrentTierProps) {
-	const progress = Math.min(
-		Math.max(
-			Number(tier.progress ?? 0),
-			0,
-		),
-		TIER_SIZE,
-	);
+export default function RfcCurrentTier({ tier }: RfcCurrentTierProps) {
+	const progress = Math.min(Math.max(Number(tier.progress ?? 0), 0), TIER_SIZE);
 
-	const remaining = Math.max(
-		TIER_SIZE - progress,
-		0,
-	);
+	const remaining = Math.max(TIER_SIZE - progress, 0);
 
-	const normalCost = Math.max(
-		0,
-		Number(tier.cost ?? 0),
-	);
+	const normalCost = Math.max(0, Number(tier.cost ?? 0));
 
-	const discountCost =
-		getDiscountCost(normalCost);
+	const discountCost = getDiscountCost(normalCost);
 
-	const progressPercent =
-		(progress / TIER_SIZE) * 100;
+	const progressPercent = (progress / TIER_SIZE) * 100;
 
-	const hasNextTier =
-		tier.tier < 5;
+	const hasNextTier = tier.tier < 5;
 
-	const nextTier =
-		hasNextTier
-			? tier.tier + 1
-			: null;
+	const nextTier = hasNextTier ? tier.tier + 1 : null;
 
-	const probabilities =
-		Array.isArray(tier.probabilities)
-			? tier.probabilities
-			: [];
+	const probabilities = Array.isArray(tier.probabilities)
+		? tier.probabilities
+		: [];
 
 	return (
 		<div className="w-full min-w-0">
@@ -102,9 +79,7 @@ export default function RfcCurrentTier({
 						/>
 
 						<p className="text-xl font-bold text-[var(--sl-text)] sm:text-2xl">
-							{formatNumber(
-								normalCost,
-							)}
+							{formatNumber(normalCost)}
 						</p>
 					</div>
 				</div>
@@ -117,17 +92,12 @@ export default function RfcCurrentTier({
 			<div className="mt-6">
 				<div className="flex min-w-0 items-center justify-between gap-3">
 					<p className="text-xs font-semibold text-[var(--sl-text)]">
-						Weekly progress:{" "}
-						<span className="font-bold">
-							{progress}
-						</span>
-						{" "}
-						/ {TIER_SIZE}
+						Weekly progress: <span className="font-bold">{progress}</span> /{" "}
+						{TIER_SIZE}
 					</p>
 
 					<p className="shrink-0 text-[10px] font-semibold text-[var(--sl-text)] sm:text-xs">
-						{progress}/{TIER_SIZE} in Tier{" "}
-						{tier.tier}
+						{progress}/{TIER_SIZE} in Tier {tier.tier}
 					</p>
 				</div>
 
@@ -152,29 +122,27 @@ export default function RfcCurrentTier({
 
 				{probabilities.length > 0 ? (
 					<div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3">
-						{probabilities.map(
-							(probability) => (
-								<div
-									key={`${probability.rfc}-${probability.chance}`}
-									className="flex min-w-0 items-center gap-1.5"
-								>
-									<img
-										src="/icons/rfc.png"
-										alt=""
-										aria-hidden="true"
-										className="size-5 shrink-0 object-contain"
-									/>
+						{probabilities.map((probability) => (
+							<div
+								key={`${probability.rfc}-${probability.chance}`}
+								className="flex min-w-0 items-center gap-1.5"
+							>
+								<img
+									src="/icons/rfc.webp"
+									alt=""
+									aria-hidden="true"
+									className="size-5 shrink-0 object-contain"
+								/>
 
-									<span className="text-xs font-semibold text-[var(--sl-text)]">
-										{probability.rfc}
-									</span>
+								<span className="text-xs font-semibold text-[var(--sl-text)]">
+									{probability.rfc}
+								</span>
 
-									<span className="text-xs font-medium text-[var(--sl-text-muted)]">
-										{probability.chance}%
-									</span>
-								</div>
-							),
-						)}
+								<span className="text-xs font-medium text-[var(--sl-text-muted)]">
+									{probability.chance}%
+								</span>
+							</div>
+						))}
 					</div>
 				) : (
 					<p className="mt-3 text-xs text-[var(--sl-text-muted)]">
@@ -213,9 +181,7 @@ export default function RfcCurrentTier({
 						/>
 
 						<p className="text-xl font-bold text-[var(--sl-text)] sm:text-2xl">
-							{formatNumber(
-								normalCost,
-							)}
+							{formatNumber(normalCost)}
 						</p>
 					</div>
 
@@ -244,9 +210,7 @@ export default function RfcCurrentTier({
 						/>
 
 						<p className="text-xl font-bold text-[var(--sl-text)] sm:text-2xl">
-							{formatNumber(
-								discountCost,
-							)}
+							{formatNumber(discountCost)}
 						</p>
 					</div>
 
@@ -272,8 +236,7 @@ export default function RfcCurrentTier({
 						</p>
 
 						<p className="mt-1 text-[10px] leading-4 text-[var(--sl-text-muted)] sm:text-xs">
-							{remaining} more conversions
-							to reach Tier {nextTier}.
+							{remaining} more conversions to reach Tier {nextTier}.
 						</p>
 					</div>
 				</div>
@@ -289,8 +252,7 @@ export default function RfcCurrentTier({
 						</p>
 
 						<p className="mt-1 text-[10px] leading-4 text-[var(--sl-text-muted)] sm:text-xs">
-							You are currently at the
-							highest RFC tier.
+							You are currently at the highest RFC tier.
 						</p>
 					</div>
 				</div>

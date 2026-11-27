@@ -4,19 +4,19 @@ const RESEARCH_CATEGORIES = [
 	{
 		id: "growth",
 		title: "Growth",
-		icon: "/icons/growth.png",
+		icon: "/icons/growth.webp",
 		href: "/research/growth",
 	},
 	{
 		id: "economy",
 		title: "Economy",
-		icon: "/icons/economy.png",
+		icon: "/icons/economy.webp",
 		href: "/research/economy",
 	},
 	{
 		id: "battle",
 		title: "Battle",
-		icon: "/icons/battle.png",
+		icon: "/icons/battle.webp",
 		href: "/research/battle",
 	},
 ];

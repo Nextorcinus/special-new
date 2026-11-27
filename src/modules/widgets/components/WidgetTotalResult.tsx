@@ -57,7 +57,7 @@ export default function WidgetTotalResult({
 		<CalculatorResult
 			title={title}
 			categoryTitle={category?.title ?? "Widget"}
-			categoryIcon={category?.icon ?? "/category/widget.png"}
+			categoryIcon={category?.icon ?? "/category/widget.webp"}
 			name={
 				heroNames.length === 1
 					? heroNames[0]
@@ -79,7 +79,7 @@ export default function WidgetTotalResult({
 						{
 							id: "widget-stone",
 							label: "Widget Stone",
-							icon: "/category/widget.png",
+							icon: "/category/widget.webp",
 							value: formatNumber(totalWidgetStone),
 						},
 					],
@@ -91,13 +91,13 @@ export default function WidgetTotalResult({
 						{
 							id: "widget-count",
 							label: "Widget Upgrades",
-							icon: "/category/widget.png",
+							icon: "/category/widget.webp",
 							value: formatNumber(items.length),
 						},
 						{
 							id: "total-levels",
 							label: "Total Levels",
-							icon: "/icons/levelup.png",
+							icon: "/icons/levelup.webp",
 							value: formatNumber(totalLevels),
 						},
 					],

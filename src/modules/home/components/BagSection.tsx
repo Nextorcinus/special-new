@@ -17,7 +17,7 @@ export default function WhatsInBagSection() {
 					className="flex w-full items-center gap-4 rounded-xl border border-[var(--divider)] bg-[var(--sl-surface)] px-4 py-3 text-left transition-colors hover:bg-[var(--sl-surface-hover)]"
 				>
 					<div className="flex h-12 w-12 items-center justify-center rounded-full border border-solid border-[color:var(--sl-border)] bg-[var(--input)]">
-						<Image src="/icons/bag.png" alt="Bag" width={32} height={32} />
+						<Image src="/icons/bag.webp" alt="Bag" width={32} height={32} />
 					</div>
 
 					<div className="flex-1">

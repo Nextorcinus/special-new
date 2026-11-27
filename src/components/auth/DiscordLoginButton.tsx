@@ -3,11 +3,9 @@
 import { signIn } from "next-auth/react";
 import { useState } from "react";
 
-const DISCORD_AUTHORIZED_KEY =
-	"special-lazyness-discord-authorized";
+const DISCORD_AUTHORIZED_KEY = "special-lazyness-discord-authorized";
 
-const DISCORD_SYNC_PENDING_KEY =
-	"special-lazyness-discord-sync-pending";
+const DISCORD_SYNC_PENDING_KEY = "special-lazyness-discord-sync-pending";
 
 export default function DiscordLoginButton() {
 	const [loading, setLoading] = useState(false);
@@ -21,21 +19,15 @@ export default function DiscordLoginButton() {
 
 		try {
 			const authorized =
-				localStorage.getItem(
-					DISCORD_AUTHORIZED_KEY,
-				) === "true";
+				localStorage.getItem(DISCORD_AUTHORIZED_KEY) === "true";
 
 			if (!authorized) {
-				sessionStorage.setItem(
-					DISCORD_SYNC_PENDING_KEY,
-					"true",
-				);
+				sessionStorage.setItem(DISCORD_SYNC_PENDING_KEY, "true");
 
 				await signIn(
 					"discord",
 					{
-						redirectTo:
-							window.location.href,
+						redirectTo: window.location.href,
 					},
 					{
 						prompt: "consent",
@@ -45,42 +37,28 @@ export default function DiscordLoginButton() {
 				return;
 			}
 
-			sessionStorage.setItem(
-				DISCORD_SYNC_PENDING_KEY,
-				"true",
-			);
+			sessionStorage.setItem(DISCORD_SYNC_PENDING_KEY, "true");
 
 			const result = await signIn(
 				"discord",
 				{
 					redirect: false,
-					redirectTo:
-						window.location.href,
+					redirectTo: window.location.href,
 				},
 				{
 					prompt: "none",
 				},
 			);
 
-			if (
-				result &&
-				"error" in result &&
-				result.error
-			) {
-				localStorage.removeItem(
-					DISCORD_AUTHORIZED_KEY,
-				);
+			if (result && "error" in result && result.error) {
+				localStorage.removeItem(DISCORD_AUTHORIZED_KEY);
 
-				sessionStorage.setItem(
-					DISCORD_SYNC_PENDING_KEY,
-					"true",
-				);
+				sessionStorage.setItem(DISCORD_SYNC_PENDING_KEY, "true");
 
 				await signIn(
 					"discord",
 					{
-						redirectTo:
-							window.location.href,
+						redirectTo: window.location.href,
 					},
 					{
 						prompt: "consent",
@@ -90,26 +68,17 @@ export default function DiscordLoginButton() {
 				return;
 			}
 
-			if (
-				result &&
-				"url" in result &&
-				result.url
-			) {
-				window.location.href =
-					result.url;
+			if (result && "url" in result && result.url) {
+				window.location.href = result.url;
 
 				return;
 			}
 
-			sessionStorage.removeItem(
-				DISCORD_SYNC_PENDING_KEY,
-			);
+			sessionStorage.removeItem(DISCORD_SYNC_PENDING_KEY);
 
 			setLoading(false);
 		} catch {
-			sessionStorage.removeItem(
-				DISCORD_SYNC_PENDING_KEY,
-			);
+			sessionStorage.removeItem(DISCORD_SYNC_PENDING_KEY);
 
 			setLoading(false);
 		}
@@ -126,27 +95,21 @@ export default function DiscordLoginButton() {
 		>
 			<span className="flex size-7 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 group-hover:bg-[#7289da]/15">
 				<img
-					src="/icons/discord.png"
+					src="/icons/discord.webp"
 					alt=""
 					width={18}
 					height={18}
 					className={`size-[18px] object-contain transition-transform duration-200 ${
-						loading
-							? "animate-pulse"
-							: "group-hover:scale-105"
+						loading ? "animate-pulse" : "group-hover:scale-105"
 					}`}
 				/>
 			</span>
 
 			<span className="hidden sm:inline">
-				{loading
-					? "Connecting..."
-					: "Login"}
+				{loading ? "Connecting..." : "Login"}
 			</span>
 
-			<span className="sm:hidden">
-				{loading ? "..." : "Login"}
-			</span>
+			<span className="sm:hidden">{loading ? "..." : "Login"}</span>
 		</button>
 	);
 }

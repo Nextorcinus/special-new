@@ -4,58 +4,24 @@ import Image from "next/image";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import {
-	formatCompactNumber,
-	parseShortNumber,
-} from "@/lib/number";
+import { formatCompactNumber, parseShortNumber } from "@/lib/number";
 
-import type {
-	TroopCounts,
-	TroopLegion,
-	TroopRatio,
-	TroopType,
-} from "../type";
+import type { TroopCounts, TroopLegion, TroopRatio, TroopType } from "../type";
 
-import {
-	autoBearTrapFormation,
-} from "../utils/TroopAssistantUtils";
+import { autoBearTrapFormation } from "../utils/TroopAssistantUtils";
 
 import TroopLegionCard from "./TroopLegionCard";
 import TroopNumberInput from "./TroopNumberInput";
 
 const TUMBLING_VALUES = [
-	0,
-	1500,
-	3000,
-	4500,
-	6000,
-	7500,
-	9000,
-	10500,
-	12000,
-	13500,
-	15000,
+	0, 1500, 3000, 4500, 6000, 7500, 9000, 10500, 12000, 13500, 15000,
 ] as const;
 
 const URSA_BANE_VALUES = [
-	0,
-	3000,
-	6000,
-	9000,
-	12000,
-	15000,
-	18000,
-	21000,
-	24000,
-	27000,
-	30000,
+	0, 3000, 6000, 9000, 12000, 15000, 18000, 21000, 24000, 27000, 30000,
 ] as const;
 
-const TROOP_TYPES: TroopType[] = [
-	"infantry",
-	"lancer",
-	"marksman",
-];
+const TROOP_TYPES: TroopType[] = ["infantry", "lancer", "marksman"];
 
 const DEFAULT_TROOPS: TroopCounts = {
 	infantry: 0,
@@ -71,18 +37,12 @@ const DEFAULT_RATIO: TroopRatio = {
 
 function parseTroopValue(value: unknown): number {
 	if (typeof value === "number") {
-		return Number.isFinite(value)
-			? Math.max(0, value)
-			: 0;
+		return Number.isFinite(value) ? Math.max(0, value) : 0;
 	}
 
-	const parsed = parseShortNumber(
-		String(value ?? ""),
-	);
+	const parsed = parseShortNumber(String(value ?? ""));
 
-	return Number.isFinite(parsed)
-		? Math.max(0, parsed)
-		: 0;
+	return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
 }
 
 function safeNumber(value: unknown): number {
@@ -108,10 +68,7 @@ function normalizeRatio(
 	lancer: number,
 	marksman: number,
 ): TroopRatio {
-	const total =
-		infantry +
-		lancer +
-		marksman;
+	const total = infantry + lancer + marksman;
 
 	if (total <= 0) {
 		return {
@@ -119,61 +76,35 @@ function normalizeRatio(
 		};
 	}
 
-	const normalizedInfantry = Math.max(
-		0,
-		Math.round(
-			(infantry / total) * 100,
-		),
-	);
+	const normalizedInfantry = Math.max(0, Math.round((infantry / total) * 100));
 
-	const normalizedLancer = Math.max(
-		0,
-		Math.round(
-			(lancer / total) * 100,
-		),
-	);
+	const normalizedLancer = Math.max(0, Math.round((lancer / total) * 100));
 
-	const normalizedMarksman =
-		100 -
-		normalizedInfantry -
-		normalizedLancer;
+	const normalizedMarksman = 100 - normalizedInfantry - normalizedLancer;
 
 	return {
 		infantry: normalizedInfantry,
 		lancer: normalizedLancer,
-		marksman: Math.max(
-			0,
-			normalizedMarksman,
-		),
+		marksman: Math.max(0, normalizedMarksman),
 	};
 }
 
 export default function TroopAssistantCalculator() {
-	const [troops, setTroops] =
-		useState<TroopCounts>(
-			DEFAULT_TROOPS,
-		);
+	const [troops, setTroops] = useState<TroopCounts>(DEFAULT_TROOPS);
 
-	const [joinerCount, setJoinerCount] =
-		useState<number>(5);
+	const [joinerCount, setJoinerCount] = useState<number>(5);
 
-	const [rallySize, setRallySize] =
-		useState<number>(0);
+	const [rallySize, setRallySize] = useState<number>(0);
 
-	const [joinerSize, setJoinerSize] =
-		useState<number>(0);
+	const [joinerSize, setJoinerSize] = useState<number>(0);
 
-	const [legions, setLegions] =
-		useState<TroopLegion[]>([]);
+	const [legions, setLegions] = useState<TroopLegion[]>([]);
 
-	const [tumblingLevel, setTumblingLevel] =
-		useState<number>(0);
+	const [tumblingLevel, setTumblingLevel] = useState<number>(0);
 
-	const [cityBuff, setCityBuff] =
-		useState<number>(0);
+	const [cityBuff, setCityBuff] = useState<number>(0);
 
-	const [ursaBaneLevel, setUrsaBaneLevel] =
-		useState<number>(0);
+	const [ursaBaneLevel, setUrsaBaneLevel] = useState<number>(0);
 
 	/*
 	 * ============================================================
@@ -182,15 +113,9 @@ export default function TroopAssistantCalculator() {
 	 */
 
 	const safeTroops: TroopCounts = {
-		infantry: parseTroopValue(
-			troops.infantry,
-		),
-		lancer: parseTroopValue(
-			troops.lancer,
-		),
-		marksman: parseTroopValue(
-			troops.marksman,
-		),
+		infantry: parseTroopValue(troops.infantry),
+		lancer: parseTroopValue(troops.lancer),
+		marksman: parseTroopValue(troops.marksman),
 	};
 
 	/*
@@ -200,9 +125,7 @@ export default function TroopAssistantCalculator() {
 	 */
 
 	const baseTotal =
-		safeTroops.infantry +
-		safeTroops.lancer +
-		safeTroops.marksman;
+		safeTroops.infantry + safeTroops.lancer + safeTroops.marksman;
 
 	/*
 	 * ============================================================
@@ -210,47 +133,22 @@ export default function TroopAssistantCalculator() {
 	 * ============================================================
 	 */
 
-	const tumblingBuff =
-		TUMBLING_VALUES[tumblingLevel] ?? 0;
+	const tumblingBuff = TUMBLING_VALUES[tumblingLevel] ?? 0;
 
-	const ursaBaneBuff =
-		URSA_BANE_VALUES[ursaBaneLevel] ?? 0;
+	const ursaBaneBuff = URSA_BANE_VALUES[ursaBaneLevel] ?? 0;
 
-	const baseRally =
-		parseTroopValue(rallySize);
+	const baseRally = parseTroopValue(rallySize);
 
-	const beforeCityBuff =
-		baseRally +
-		tumblingBuff +
-		ursaBaneBuff;
+	const beforeCityBuff = baseRally + tumblingBuff + ursaBaneBuff;
 
-	const cityBuffValue =
-		Math.floor(
-			beforeCityBuff *
-				safeNumber(cityBuff),
-		);
+	const cityBuffValue = Math.floor(beforeCityBuff * safeNumber(cityBuff));
 
-	const finalRallySize =
-		beforeCityBuff +
-		cityBuffValue;
+	const finalRallySize = beforeCityBuff + cityBuffValue;
 
-	const safeJoinerCount =
-		Math.max(
-			1,
-			Math.floor(
-				parseTroopValue(
-					joinerCount,
-				),
-			),
-		);
+	const safeJoinerCount = Math.max(1, Math.floor(parseTroopValue(joinerCount)));
 
 	const maxJoinerCapacity =
-		safeJoinerCount > 0
-			? Math.floor(
-					baseTotal /
-						safeJoinerCount,
-				)
-			: 0;
+		safeJoinerCount > 0 ? Math.floor(baseTotal / safeJoinerCount) : 0;
 
 	/*
 	 * ============================================================
@@ -258,19 +156,13 @@ export default function TroopAssistantCalculator() {
 	 * ============================================================
 	 */
 
-	const onTroopChange = (
-		type: TroopType,
-		value: unknown,
-	) => {
-		const parsedValue =
-			parseTroopValue(value);
+	const onTroopChange = (type: TroopType, value: unknown) => {
+		const parsedValue = parseTroopValue(value);
 
-		setTroops(
-			(previous) => ({
-				...previous,
-				[type]: parsedValue,
-			}),
-		);
+		setTroops((previous) => ({
+			...previous,
+			[type]: parsedValue,
+		}));
 	};
 
 	/*
@@ -279,17 +171,9 @@ export default function TroopAssistantCalculator() {
 	 * ============================================================
 	 */
 
-	const lockedLegions =
-		legions.filter(
-			(legion) =>
-				legion.isLocked,
-		);
+	const lockedLegions = legions.filter((legion) => legion.isLocked);
 
-	const unlockedLegions =
-		legions.filter(
-			(legion) =>
-				!legion.isLocked,
-		);
+	const unlockedLegions = legions.filter((legion) => !legion.isLocked);
 
 	/*
 	 * ============================================================
@@ -297,29 +181,16 @@ export default function TroopAssistantCalculator() {
 	 * ============================================================
 	 */
 
-	const lockedUsed =
-		lockedLegions.reduce<TroopCounts>(
-			(accumulator, legion) => ({
-				infantry:
-					accumulator.infantry +
-					parseTroopValue(
-						legion.infantry,
-					),
+	const lockedUsed = lockedLegions.reduce<TroopCounts>(
+		(accumulator, legion) => ({
+			infantry: accumulator.infantry + parseTroopValue(legion.infantry),
 
-				lancer:
-					accumulator.lancer +
-					parseTroopValue(
-						legion.lancer,
-					),
+			lancer: accumulator.lancer + parseTroopValue(legion.lancer),
 
-				marksman:
-					accumulator.marksman +
-					parseTroopValue(
-						legion.marksman,
-					),
-			}),
-			createEmptyTroopCounts(),
-		);
+			marksman: accumulator.marksman + parseTroopValue(legion.marksman),
+		}),
+		createEmptyTroopCounts(),
+	);
 
 	/*
 	 * ============================================================
@@ -328,23 +199,11 @@ export default function TroopAssistantCalculator() {
 	 */
 
 	const remainingTroops: TroopCounts = {
-		infantry: Math.max(
-			0,
-			safeTroops.infantry -
-				lockedUsed.infantry,
-		),
+		infantry: Math.max(0, safeTroops.infantry - lockedUsed.infantry),
 
-		lancer: Math.max(
-			0,
-			safeTroops.lancer -
-				lockedUsed.lancer,
-		),
+		lancer: Math.max(0, safeTroops.lancer - lockedUsed.lancer),
 
-		marksman: Math.max(
-			0,
-			safeTroops.marksman -
-				lockedUsed.marksman,
-		),
+		marksman: Math.max(0, safeTroops.marksman - lockedUsed.marksman),
 	};
 
 	/*
@@ -353,18 +212,10 @@ export default function TroopAssistantCalculator() {
 	 * ============================================================
 	 */
 
-	const unlockedCapacity =
-		unlockedLegions.reduce(
-			(sum, legion) =>
-				sum +
-				Math.max(
-					0,
-					parseTroopValue(
-						legion.maxSize,
-					),
-				),
-			0,
-		);
+	const unlockedCapacity = unlockedLegions.reduce(
+		(sum, legion) => sum + Math.max(0, parseTroopValue(legion.maxSize)),
+		0,
+	);
 
 	/*
 	 * ============================================================
@@ -385,91 +236,45 @@ export default function TroopAssistantCalculator() {
 	let preferredMarksman = 98;
 
 	if (unlockedCapacity > 0) {
-		const idealMarksman =
-			Math.floor(
-				unlockedCapacity *
-					0.98,
-			);
+		const idealMarksman = Math.floor(unlockedCapacity * 0.98);
 
-		const hasEnoughMarksman =
-			remainingTroops.marksman >=
-			idealMarksman;
+		const hasEnoughMarksman = remainingTroops.marksman >= idealMarksman;
 
 		if (!hasEnoughMarksman) {
-			const actualMarksman =
-				Math.floor(
-					(remainingTroops.marksman /
-						unlockedCapacity) *
-						100,
-				);
+			const actualMarksman = Math.floor(
+				(remainingTroops.marksman / unlockedCapacity) * 100,
+			);
 
-			preferredMarksman =
-				Math.max(
-					actualMarksman,
-					50,
-				);
+			preferredMarksman = Math.max(actualMarksman, 50);
 
-			preferredMarksman =
-				Math.min(
-					98,
-					preferredMarksman,
-				);
+			preferredMarksman = Math.min(98, preferredMarksman);
 
-			const remaining =
-				100 -
-				preferredMarksman;
+			const remaining = 100 - preferredMarksman;
 
-			preferredLancer =
-				Math.max(
-					preferredInfantry +
-						1,
-					remaining - 1,
-				);
+			preferredLancer = Math.max(preferredInfantry + 1, remaining - 1);
 
-			preferredInfantry =
-				Math.min(
-					5,
-					Math.max(
-						0,
-						100 -
-							preferredLancer -
-							preferredMarksman,
-					),
-				);
+			preferredInfantry = Math.min(
+				5,
+				Math.max(0, 100 - preferredLancer - preferredMarksman),
+			);
 		}
 	}
 
-	preferredInfantry =
-		Math.min(
-			5,
-			Math.max(
-				0,
-				preferredInfantry,
-			),
-		);
+	preferredInfantry = Math.min(5, Math.max(0, preferredInfantry));
 
-	if (
-		preferredLancer <=
-		preferredInfantry
-	) {
-		preferredLancer =
-			preferredInfantry + 1;
+	if (preferredLancer <= preferredInfantry) {
+		preferredLancer = preferredInfantry + 1;
 	}
 
-	if (
-		preferredMarksman <=
-		preferredLancer
-	) {
-		preferredMarksman =
-			preferredLancer + 1;
+	if (preferredMarksman <= preferredLancer) {
+		preferredMarksman = preferredLancer + 1;
 	}
 
-	const preferredRatio =
-		normalizeRatio(
-			preferredInfantry,
-			preferredLancer,
-			preferredMarksman,
-		);
+	const preferredRatio = normalizeRatio(
+		preferredInfantry,
+		preferredLancer,
+		preferredMarksman,
+	);
 
 	/*
 	 * ============================================================
@@ -484,51 +289,30 @@ export default function TroopAssistantCalculator() {
 	if (unlockedCapacity > 0) {
 		suggestedInfantry = 1;
 
-		suggestedMarksman =
-			Math.min(
-				98,
-				Math.floor(
-					(remainingTroops.marksman /
-						unlockedCapacity) *
-						100,
-				),
-			);
+		suggestedMarksman = Math.min(
+			98,
+			Math.floor((remainingTroops.marksman / unlockedCapacity) * 100),
+		);
 
-		suggestedMarksman =
-			Math.max(
-				0,
-				suggestedMarksman,
-			);
+		suggestedMarksman = Math.max(0, suggestedMarksman);
 
-		suggestedLancer =
-			100 -
-			suggestedInfantry -
-			suggestedMarksman;
+		suggestedLancer = 100 - suggestedInfantry - suggestedMarksman;
 
-		if (
-			suggestedMarksman < 98 &&
-			suggestedLancer > 65
-		) {
+		if (suggestedMarksman < 98 && suggestedLancer > 65) {
 			suggestedInfantry = 10;
 
-			suggestedLancer =
-				100 -
-				suggestedInfantry -
-				suggestedMarksman;
+			suggestedLancer = 100 - suggestedInfantry - suggestedMarksman;
 		}
 	}
 
-	const suggestedRatio: TroopRatio =
-		normalizeRatio(
-			suggestedInfantry,
-			suggestedLancer,
-			suggestedMarksman,
-		);
+	const suggestedRatio: TroopRatio = normalizeRatio(
+		suggestedInfantry,
+		suggestedLancer,
+		suggestedMarksman,
+	);
 
 	const suggestedTotal =
-		suggestedRatio.infantry +
-		suggestedRatio.lancer +
-		suggestedRatio.marksman;
+		suggestedRatio.infantry + suggestedRatio.lancer + suggestedRatio.marksman;
 
 	/*
 	 * ============================================================
@@ -537,133 +321,67 @@ export default function TroopAssistantCalculator() {
 	 */
 
 	const applySuggestedRatio = () => {
-		if (
-			unlockedLegions.length ===
-			0
-		) {
-			toast.error(
-				"All legions are locked",
-			);
+		if (unlockedLegions.length === 0) {
+			toast.error("All legions are locked");
 
 			return;
 		}
 
 		if (unlockedCapacity <= 0) {
-			toast.error(
-				"No unlocked march capacity",
-			);
+			toast.error("No unlocked march capacity");
 
 			return;
 		}
 
-		const updated =
-			legions.map(
-				(legion) => ({
-					...legion,
-				}),
-			);
+		const updated = legions.map((legion) => ({
+			...legion,
+		}));
 
 		const remaining: TroopCounts = {
 			...remainingTroops,
 		};
 
 		updated
-			.filter(
-				(legion) =>
-					!legion.isLocked,
-			)
-			.forEach(
-				(legion) => {
-					const capacity =
-						parseTroopValue(
-							legion.maxSize,
-						);
+			.filter((legion) => !legion.isLocked)
+			.forEach((legion) => {
+				const capacity = parseTroopValue(legion.maxSize);
 
-					if (capacity <= 0) {
-						return;
-					}
+				if (capacity <= 0) {
+					return;
+				}
 
-					let infantry =
-						Math.floor(
-							(capacity *
-								suggestedRatio.infantry) /
-								100,
-						);
+				let infantry = Math.floor((capacity * suggestedRatio.infantry) / 100);
 
-					let lancer =
-						Math.floor(
-							(capacity *
-								suggestedRatio.lancer) /
-								100,
-						);
+				let lancer = Math.floor((capacity * suggestedRatio.lancer) / 100);
 
-					let marksman =
-						Math.max(
-							0,
-							capacity -
-								infantry -
-								lancer,
-						);
+				let marksman = Math.max(0, capacity - infantry - lancer);
 
-					infantry =
-						Math.min(
-							infantry,
-							remaining.infantry,
-						);
+				infantry = Math.min(infantry, remaining.infantry);
 
-					lancer =
-						Math.min(
-							lancer,
-							remaining.lancer,
-						);
+				lancer = Math.min(lancer, remaining.lancer);
 
-					marksman =
-						Math.min(
-							marksman,
-							remaining.marksman,
-						);
+				marksman = Math.min(marksman, remaining.marksman);
 
-					remaining.infantry =
-						Math.max(
-							0,
-							remaining.infantry -
-								infantry,
-						);
+				remaining.infantry = Math.max(0, remaining.infantry - infantry);
 
-					remaining.lancer =
-						Math.max(
-							0,
-							remaining.lancer -
-								lancer,
-						);
+				remaining.lancer = Math.max(0, remaining.lancer - lancer);
 
-					remaining.marksman =
-						Math.max(
-							0,
-							remaining.marksman -
-								marksman,
-						);
+				remaining.marksman = Math.max(0, remaining.marksman - marksman);
 
-					legion.infantry =
-						infantry;
+				legion.infantry = infantry;
 
-					legion.lancer =
-						lancer;
+				legion.lancer = lancer;
 
-					legion.marksman =
-						marksman;
+				legion.marksman = marksman;
 
-					legion.ratio = {
-						...suggestedRatio,
-					};
-				},
-			);
+				legion.ratio = {
+					...suggestedRatio,
+				};
+			});
 
 		setLegions(updated);
 
-		toast.success(
-			"Suggested troops applied",
-		);
+		toast.success("Suggested troops applied");
 	};
 
 	/*
@@ -674,134 +392,83 @@ export default function TroopAssistantCalculator() {
 
 	const handleDistribute = () => {
 		if (baseTotal <= 0) {
-			toast.error(
-				"Please enter troop numbers first",
-			);
+			toast.error("Please enter troop numbers first");
 
 			return;
 		}
 
-		const requestedJoinerCount =
-			Math.max(
-				1,
-				Math.floor(
-					parseTroopValue(
-						joinerCount,
-					),
-				),
-			);
+		const requestedJoinerCount = Math.max(
+			1,
+			Math.floor(parseTroopValue(joinerCount)),
+		);
 
-		const requestedJoinerSize =
-			parseTroopValue(
-				joinerSize,
-			);
+		const requestedJoinerSize = parseTroopValue(joinerSize);
 
-		const hasJoinerMaxSize =
-			requestedJoinerSize > 0;
+		const hasJoinerMaxSize = requestedJoinerSize > 0;
 
-		const safeJoinerSize =
-			hasJoinerMaxSize
-				? Math.min(
-						requestedJoinerSize,
-						maxJoinerCapacity,
-					)
-				: 0;
+		const safeJoinerSize = hasJoinerMaxSize
+			? Math.min(requestedJoinerSize, maxJoinerCapacity)
+			: 0;
 
-		const result =
-			autoBearTrapFormation({
-				totalTroops:
-					safeTroops,
+		const result = autoBearTrapFormation({
+			totalTroops: safeTroops,
 
-				rallySize:
-					finalRallySize,
+			rallySize: finalRallySize,
 
-				joinerSize:
-					safeJoinerSize,
+			joinerSize: safeJoinerSize,
 
-				joinerCount:
-					requestedJoinerCount,
-			});
+			joinerCount: requestedJoinerCount,
+		});
 
 		if (result.length === 0) {
-			toast.error(
-				"Unable to create formation",
-			);
+			toast.error("Unable to create formation");
 
 			return;
 		}
 
-		const mergedResult:
-			TroopLegion[] =
-			result.map(
-				(newLegion, index) => {
-					const oldLegion =
-						legions[index];
+		const mergedResult: TroopLegion[] = result.map((newLegion, index) => {
+			const oldLegion = legions[index];
 
-					const isJoiner =
-						index > 0;
+			const isJoiner = index > 0;
 
-					const oldRatio =
-						oldLegion?.ratio;
+			const oldRatio = oldLegion?.ratio;
 
-					return {
-						...newLegion,
+			return {
+				...newLegion,
 
-						maxSize:
-							isJoiner &&
-							hasJoinerMaxSize
-								? safeJoinerSize
-								: newLegion.maxSize,
+				maxSize:
+					isJoiner && hasJoinerMaxSize ? safeJoinerSize : newLegion.maxSize,
 
-						isLocked:
-							oldLegion?.isLocked ??
-							false,
+				isLocked: oldLegion?.isLocked ?? false,
 
-						ratio: oldRatio
-							? {
-									infantry:
-										parseTroopValue(
-											oldRatio.infantry,
-										),
+				ratio: oldRatio
+					? {
+							infantry: parseTroopValue(oldRatio.infantry),
 
-									lancer:
-										parseTroopValue(
-											oldRatio.lancer,
-										),
+							lancer: parseTroopValue(oldRatio.lancer),
 
-									marksman:
-										parseTroopValue(
-											oldRatio.marksman,
-										),
-								}
-							: {
-									...DEFAULT_RATIO,
-								},
-					};
-				},
-			);
+							marksman: parseTroopValue(oldRatio.marksman),
+						}
+					: {
+							...DEFAULT_RATIO,
+						},
+			};
+		});
 
-		setJoinerCount(
-			requestedJoinerCount,
-		);
+		setJoinerCount(requestedJoinerCount);
 
 		if (hasJoinerMaxSize) {
-			setJoinerSize(
-				safeJoinerSize,
-			);
+			setJoinerSize(safeJoinerSize);
 		}
 
-		setLegions(
-			mergedResult,
-		);
+		setLegions(mergedResult);
 
 		toast.success(
 			`Rally calculated successfully. ${result.length} formations created`,
 		);
 	};
 
-	
-
-		return (
+	return (
 		<div className="mx-auto w-full max-w-[760px] space-y-4">
 			{/* ================================================== */}
 			{/* TROOPS SETUP */}
@@ -823,10 +490,7 @@ export default function TroopAssistantCalculator() {
 						const inputId = `troops-${type}`;
 
 						return (
-							<div
-								key={type}
-								className="min-w-0"
-							>
+							<div key={type} className="min-w-0">
 								<label
 									htmlFor={inputId}
 									className="mb-1.5 block text-xs font-medium capitalize text-white/80 sm:text-sm"
@@ -837,12 +501,7 @@ export default function TroopAssistantCalculator() {
 								<TroopNumberInput
 									id={inputId}
 									value={safeTroops[type]}
-									onChange={(value) =>
-										onTroopChange(
-											type,
-											value,
-										)
-									}
+									onChange={(value) => onTroopChange(type, value)}
 									className="
 										h-10
 										w-full
@@ -871,9 +530,7 @@ export default function TroopAssistantCalculator() {
 
 				<div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
 					<div>
-						<p className="text-xs text-[var(--sl-text-muted)]">
-							Total Troops
-						</p>
+						<p className="text-xs text-[var(--sl-text-muted)]">Total Troops</p>
 
 						<p className="mt-0.5 text-xs text-white/40">
 							All troop types combined
@@ -914,13 +571,7 @@ export default function TroopAssistantCalculator() {
 						<TroopNumberInput
 							id="rally-starter-size"
 							value={rallySize}
-							onChange={(value) =>
-								setRallySize(
-									parseTroopValue(
-										value,
-									),
-								)
-							}
+							onChange={(value) => setRallySize(parseTroopValue(value))}
 							className="
 								h-10
 								w-full
@@ -955,16 +606,7 @@ export default function TroopAssistantCalculator() {
 							id="total-march"
 							value={joinerCount}
 							onChange={(value) =>
-								setJoinerCount(
-									Math.max(
-										1,
-										Math.floor(
-											parseTroopValue(
-												value,
-											),
-										),
-									),
-								)
+								setJoinerCount(Math.max(1, Math.floor(parseTroopValue(value))))
 							}
 							className="
 								h-10
@@ -1001,8 +643,7 @@ export default function TroopAssistantCalculator() {
 							</label>
 
 							<p className="mt-0.5 text-xs text-[var(--sl-text-muted)]">
-								Maximum troops available per
-								joiner march
+								Maximum troops available per joiner march
 							</p>
 						</div>
 
@@ -1012,12 +653,7 @@ export default function TroopAssistantCalculator() {
 								value={joinerSize}
 								onChange={(value) =>
 									setJoinerSize(
-										Math.min(
-											parseTroopValue(
-												value,
-											),
-											maxJoinerCapacity,
-										),
+										Math.min(parseTroopValue(value), maxJoinerCapacity),
 									)
 								}
 								className="
@@ -1042,9 +678,7 @@ export default function TroopAssistantCalculator() {
 							<span className="whitespace-nowrap text-xs text-white/40">
 								Max{" "}
 								<span className="text-white/60">
-									{formatCompactNumber(
-										maxJoinerCapacity,
-									)}
+									{formatCompactNumber(maxJoinerCapacity)}
 								</span>
 							</span>
 						</div>
@@ -1071,7 +705,7 @@ export default function TroopAssistantCalculator() {
 						<div className="rounded-xl border border-white/10 bg-white/[0.035] p-3">
 							<div className="flex items-center gap-3">
 								<Image
-									src="/icons/pets/snow-ape.png"
+									src="/icons/pets/snow-ape.webp"
 									alt="Snow Ape"
 									width={34}
 									height={34}
@@ -1095,11 +729,7 @@ export default function TroopAssistantCalculator() {
 									id="tumbling-level"
 									value={tumblingLevel}
 									onChange={(event) =>
-										setTumblingLevel(
-											Number(
-												event.target.value,
-											),
-										)
+										setTumblingLevel(Number(event.target.value))
 									}
 									className="
 										h-9
@@ -1116,21 +746,16 @@ export default function TroopAssistantCalculator() {
 										focus:border-cyan-400/50
 									"
 								>
-									{TUMBLING_VALUES.map(
-										(value, index) => (
-											<option
-												key={`tumbling-${value}`}
-												value={index}
-												className="bg-zinc-900 text-white"
-											>
-												Level {index} (+
-												{formatCompactNumber(
-													value,
-												)}
-												)
-											</option>
-										),
-									)}
+									{TUMBLING_VALUES.map((value, index) => (
+										<option
+											key={`tumbling-${value}`}
+											value={index}
+											className="bg-zinc-900 text-white"
+										>
+											Level {index} (+
+											{formatCompactNumber(value)})
+										</option>
+									))}
 								</select>
 							</div>
 						</div>
@@ -1139,7 +764,7 @@ export default function TroopAssistantCalculator() {
 						<div className="rounded-xl border border-white/10 bg-white/[0.035] p-3">
 							<div className="flex items-center gap-3">
 								<Image
-									src="/icons/buff.png"
+									src="/icons/buff.webp"
 									alt="Capacity"
 									width={34}
 									height={34}
@@ -1162,13 +787,7 @@ export default function TroopAssistantCalculator() {
 								<select
 									id="city-buff"
 									value={cityBuff}
-									onChange={(event) =>
-										setCityBuff(
-											Number(
-												event.target.value,
-											),
-										)
-									}
+									onChange={(event) => setCityBuff(Number(event.target.value))}
 									className="
 										h-9
 										min-w-[120px]
@@ -1184,24 +803,15 @@ export default function TroopAssistantCalculator() {
 										focus:border-cyan-400/50
 									"
 								>
-									<option
-										value={0}
-										className="bg-zinc-900 text-white"
-									>
+									<option value={0} className="bg-zinc-900 text-white">
 										None (0%)
 									</option>
 
-									<option
-										value={0.1}
-										className="bg-zinc-900 text-white"
-									>
+									<option value={0.1} className="bg-zinc-900 text-white">
 										10%
 									</option>
 
-									<option
-										value={0.2}
-										className="bg-zinc-900 text-white"
-									>
+									<option value={0.2} className="bg-zinc-900 text-white">
 										20%
 									</option>
 								</select>
@@ -1236,11 +846,7 @@ export default function TroopAssistantCalculator() {
 									id="ursa-bane-level"
 									value={ursaBaneLevel}
 									onChange={(event) =>
-										setUrsaBaneLevel(
-											Number(
-												event.target.value,
-											),
-										)
+										setUrsaBaneLevel(Number(event.target.value))
 									}
 									className="
 										h-9
@@ -1257,21 +863,16 @@ export default function TroopAssistantCalculator() {
 										focus:border-cyan-400/50
 									"
 								>
-									{URSA_BANE_VALUES.map(
-										(value, index) => (
-											<option
-												key={`ursa-bane-${value}`}
-												value={index}
-												className="bg-zinc-900 text-white"
-											>
-												Level {index} (+
-												{formatCompactNumber(
-													value,
-												)}
-												)
-											</option>
-										),
-									)}
+									{URSA_BANE_VALUES.map((value, index) => (
+										<option
+											key={`ursa-bane-${value}`}
+											value={index}
+											className="bg-zinc-900 text-white"
+										>
+											Level {index} (+
+											{formatCompactNumber(value)})
+										</option>
+									))}
 								</select>
 							</div>
 						</div>
@@ -1282,9 +883,7 @@ export default function TroopAssistantCalculator() {
 				<div className="mt-4 rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-3.5">
 					<div className="flex items-center justify-between gap-3">
 						<div>
-							<p className="text-xs text-white/50">
-								Rally Size After Buff
-							</p>
+							<p className="text-xs text-white/50">Rally Size After Buff</p>
 
 							<p className="mt-0.5 text-xs text-white/30">
 								Final deployment capacity
@@ -1292,9 +891,7 @@ export default function TroopAssistantCalculator() {
 						</div>
 
 						<span className="text-lg font-semibold text-cyan-300">
-							{formatCompactNumber(
-								finalRallySize,
-							)}
+							{formatCompactNumber(finalRallySize)}
 						</span>
 					</div>
 				</div>
@@ -1353,32 +950,19 @@ export default function TroopAssistantCalculator() {
 							legion={legion}
 							index={index}
 							isRallyStarter={index === 0}
-							lockJoinerMaxSize={
-								index > 0 &&
-								joinerSize > 0
-							}
+							lockJoinerMaxSize={index > 0 && joinerSize > 0}
 							totalTroops={safeTroops}
 							legions={legions}
 							onUpdate={(updatedLegion) => {
-								setLegions(
-									(previous) =>
-										previous.map(
-											(item) =>
-												item.id ===
-												updatedLegion.id
-													? updatedLegion
-													: item,
-										),
+								setLegions((previous) =>
+									previous.map((item) =>
+										item.id === updatedLegion.id ? updatedLegion : item,
+									),
 								);
 							}}
 							onRemove={() => {
-								setLegions(
-									(previous) =>
-										previous.filter(
-											(item) =>
-												item.id !==
-												legion.id,
-										),
+								setLegions((previous) =>
+									previous.filter((item) => item.id !== legion.id),
 								);
 							}}
 						/>
@@ -1404,25 +988,16 @@ export default function TroopAssistantCalculator() {
 
 					<div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
 						{TROOP_TYPES.map((type) => {
-							const required =
-								legions.reduce(
-									(sum, legion) =>
-										sum +
-										parseTroopValue(
-											legion[type],
-										),
-									0,
-								);
+							const required = legions.reduce(
+								(sum, legion) => sum + parseTroopValue(legion[type]),
+								0,
+							);
 
-							const totalAvailable =
-								safeTroops[type];
+							const totalAvailable = safeTroops[type];
 
-							const remain =
-								totalAvailable -
-								required;
+							const remain = totalAvailable - required;
 
-							const isEnough =
-								remain >= 0;
+							const isEnough = remain >= 0;
 
 							return (
 								<div
@@ -1439,9 +1014,7 @@ export default function TroopAssistantCalculator() {
 									`}
 								>
 									<div className="flex items-center justify-between gap-2">
-										<p className="text-xs capitalize text-white/50">
-											{type}
-										</p>
+										<p className="text-xs capitalize text-white/50">{type}</p>
 
 										<span
 											className={`
@@ -1457,36 +1030,24 @@ export default function TroopAssistantCalculator() {
 												}
 											`}
 										>
-											{isEnough
-												? "OK"
-												: "NOT ENOUGH"}
+											{isEnough ? "OK" : "NOT ENOUGH"}
 										</span>
 									</div>
 
 									<p className="mt-2 text-base font-semibold text-white">
-										{formatCompactNumber(
-											required,
-										)}
+										{formatCompactNumber(required)}
 									</p>
 
 									<p className="mt-1 text-xs text-white/40">
 										Available{" "}
 										<span className="text-white/60">
-											{formatCompactNumber(
-												totalAvailable,
-											)}
+											{formatCompactNumber(totalAvailable)}
 										</span>
 									</p>
 
 									{!isEnough && (
 										<p className="mt-1 text-xs text-red-400">
-											Need{" "}
-											{formatCompactNumber(
-												Math.abs(
-													remain,
-												),
-											)}{" "}
-											more
+											Need {formatCompactNumber(Math.abs(remain))} more
 										</p>
 									)}
 								</div>
@@ -1509,9 +1070,7 @@ export default function TroopAssistantCalculator() {
 
 							<button
 								type="button"
-								onClick={
-									applySuggestedRatio
-								}
+								onClick={applySuggestedRatio}
 								className="
 									w-full
 									rounded-xl
@@ -1533,38 +1092,26 @@ export default function TroopAssistantCalculator() {
 
 						<div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
 							<div className="rounded-lg bg-white/[0.035] p-3">
-								<p className="text-xs text-white/40">
-									Preferred
-								</p>
+								<p className="text-xs text-white/40">Preferred</p>
 
 								<p className="mt-1 text-sm font-medium text-cyan-300">
-									{preferredRatio.infantry}%{" "}
-									/{" "}
-									{preferredRatio.lancer}%{" "}
-									/{" "}
+									{preferredRatio.infantry}% / {preferredRatio.lancer}% /{" "}
 									{preferredRatio.marksman}%
 								</p>
 							</div>
 
 							<div className="rounded-lg bg-white/[0.035] p-3">
-								<p className="text-xs text-white/40">
-									Suggested
-								</p>
+								<p className="text-xs text-white/40">Suggested</p>
 
 								<p className="mt-1 text-sm font-medium text-green-300">
-									{suggestedRatio.infantry}%{" "}
-									/{" "}
-									{suggestedRatio.lancer}%{" "}
-									/{" "}
+									{suggestedRatio.infantry}% / {suggestedRatio.lancer}% /{" "}
 									{suggestedRatio.marksman}%
 								</p>
 							</div>
 						</div>
 
 						<div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3">
-							<span className="text-xs text-white/40">
-								Total Ratio
-							</span>
+							<span className="text-xs text-white/40">Total Ratio</span>
 
 							<span className="text-sm font-semibold text-green-400">
 								{suggestedTotal}%

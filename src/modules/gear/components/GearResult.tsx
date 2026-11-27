@@ -1,9 +1,8 @@
 "use client";
 
 import { Plus } from "lucide-react";
-
-import CalculatorResult from "@/components/calculator/CalculatorResult";
 import CalculationComplete from "@/components/calculator/CalculationComplete";
+import CalculatorResult from "@/components/calculator/CalculatorResult";
 import {
 	formatNumber,
 	useCompareResources,
@@ -14,10 +13,7 @@ import { RESOURCES } from "@/config/resources";
 
 import type { CalculationHistoryItem } from "@/features/inventory/store/history/types";
 
-import type {
-	GearCalculationResult,
-	GearFormValues,
-} from "../type";
+import type { GearCalculationResult, GearFormValues } from "../type";
 
 type GearHistoryItem = CalculationHistoryItem<
 	GearFormValues,
@@ -35,11 +31,7 @@ type GearResultProps = {
 	onAddItem?: () => void;
 };
 
-type GearResourceType =
-	| "Plans"
-	| "Alloy"
-	| "Polish"
-	| "Amber";
+type GearResourceType = "Plans" | "Alloy" | "Polish" | "Amber";
 
 function formatSvs(value: unknown): string {
 	const number = Number(value ?? 0);
@@ -73,37 +65,23 @@ function formatDeployment(value: unknown): string {
 	return `+${formatNumber(number)}`;
 }
 
-function formatStatResult(
-	finalValue: unknown,
-	increaseValue: unknown,
-): string {
+function formatStatResult(finalValue: unknown, increaseValue: unknown): string {
 	const finalStat = Number(finalValue ?? 0);
 	const increase = Number(increaseValue ?? 0);
 
-	if (
-		!Number.isFinite(finalStat) ||
-		!Number.isFinite(increase)
-	) {
+	if (!Number.isFinite(finalStat) || !Number.isFinite(increase)) {
 		return "+0%";
 	}
 
-	const formattedFinal = `+${finalStat.toLocaleString(
-		"en-US",
-		{
-			minimumFractionDigits:
-				Number.isInteger(finalStat) ? 0 : 2,
-			maximumFractionDigits: 2,
-		},
-	)}%`;
+	const formattedFinal = `+${finalStat.toLocaleString("en-US", {
+		minimumFractionDigits: Number.isInteger(finalStat) ? 0 : 2,
+		maximumFractionDigits: 2,
+	})}%`;
 
-	const formattedIncrease = `+${increase.toLocaleString(
-		"en-US",
-		{
-			minimumFractionDigits:
-				Number.isInteger(increase) ? 0 : 2,
-			maximumFractionDigits: 2,
-		},
-	)}%`;
+	const formattedIncrease = `+${increase.toLocaleString("en-US", {
+		minimumFractionDigits: Number.isInteger(increase) ? 0 : 2,
+		maximumFractionDigits: 2,
+	})}%`;
 
 	return `${formattedFinal}  ${formattedIncrease}`;
 }
@@ -115,16 +93,11 @@ function formatDeploymentResult(
 	const finalDeployment = Number(finalValue ?? 0);
 	const increase = Number(increaseValue ?? 0);
 
-	if (
-		!Number.isFinite(finalDeployment) ||
-		!Number.isFinite(increase)
-	) {
+	if (!Number.isFinite(finalDeployment) || !Number.isFinite(increase)) {
 		return "+0";
 	}
 
-	return `${formatDeployment(
-		finalDeployment,
-	)}  ${formatDeployment(increase)}`;
+	return `${formatDeployment(finalDeployment)}  ${formatDeployment(increase)}`;
 }
 
 function toNumber(value: unknown): number {
@@ -133,13 +106,9 @@ function toNumber(value: unknown): number {
 	}
 
 	if (typeof value === "string") {
-		const normalized = value
-			.trim()
-			.replace(/,/g, "");
+		const normalized = value.trim().replace(/,/g, "");
 
-		const match = normalized.match(
-			/^([0-9]+(?:\.[0-9]+)?)([KMB])?$/i,
-		);
+		const match = normalized.match(/^([0-9]+(?:\.[0-9]+)?)([KMB])?$/i);
 
 		if (!match) {
 			const parsed = Number(normalized);
@@ -179,10 +148,7 @@ function formatResourceAmount(value: unknown): string {
 	return formatNumber(toNumber(value));
 }
 
-function createCompletedResourceItem(
-	key: GearResourceType,
-	value: unknown,
-) {
+function createCompletedResourceItem(key: GearResourceType, value: unknown) {
 	const resource = RESOURCES[key];
 
 	return {
@@ -203,9 +169,7 @@ export default function GearResult({
 	showAddButton = false,
 	onAddItem,
 }: GearResultProps) {
-	const category = NAVIGATION.find(
-		(item) => item.id === "gear",
-	);
+	const category = NAVIGATION.find((item) => item.id === "gear");
 
 	const resources = result.resources ?? {
 		Plans: 0,
@@ -229,27 +193,14 @@ export default function GearResult({
 		powerIncrease: 0,
 	};
 
-	const { createResourceItem } =
-		useCompareResources(resources);
+	const { createResourceItem } = useCompareResources(resources);
 
 	const resourceItems = completed
 		? [
-				createCompletedResourceItem(
-					"Plans",
-					resources.Plans,
-				),
-				createCompletedResourceItem(
-					"Alloy",
-					resources.Alloy,
-				),
-				createCompletedResourceItem(
-					"Polish",
-					resources.Polish,
-				),
-				createCompletedResourceItem(
-					"Amber",
-					resources.Amber,
-				),
+				createCompletedResourceItem("Plans", resources.Plans),
+				createCompletedResourceItem("Alloy", resources.Alloy),
+				createCompletedResourceItem("Polish", resources.Polish),
+				createCompletedResourceItem("Amber", resources.Amber),
 			]
 		: [
 				createResourceItem("Plans"),
@@ -262,9 +213,7 @@ export default function GearResult({
 		{
 			id: "required-resources",
 			title: "Required Resources",
-			tutorialTarget: completed
-				? undefined
-				: "bag-compare-result",
+			tutorialTarget: completed ? undefined : "bag-compare-result",
 			items: resourceItems,
 		},
 		{
@@ -274,25 +223,19 @@ export default function GearResult({
 				{
 					id: "attack",
 					label: "Attack",
-					icon: "/icons/attack.png",
-					value: formatStatResult(
-						stats.attackTo,
-						stats.attackIncrease,
-					),
+					icon: "/icons/attack.webp",
+					value: formatStatResult(stats.attackTo, stats.attackIncrease),
 				},
 				{
 					id: "defense",
 					label: "Defense",
-					icon: "/icons/defense.png",
-					value: formatStatResult(
-						stats.defenseTo,
-						stats.defenseIncrease,
-					),
+					icon: "/icons/defense.webp",
+					value: formatStatResult(stats.defenseTo, stats.defenseIncrease),
 				},
 				{
 					id: "deployment-capacity",
 					label: "Deployment Capacity",
-					icon: "/icons/deployment.png",
+					icon: "/icons/deployment.webp",
 					value: formatDeploymentResult(
 						stats.deploymentTo,
 						stats.deploymentIncrease,
@@ -330,26 +273,17 @@ export default function GearResult({
 			<div
 				className={[
 					"transition-all duration-300",
-					completed
-						? "opacity-65"
-						: "opacity-100",
+					completed ? "opacity-65" : "opacity-100",
 				].join(" ")}
 			>
 				<CalculatorResult
 					title={title}
-					categoryTitle={
-						category?.title ?? "Chief Gear"
-					}
-					categoryIcon={
-						category?.icon ??
-						"/category/chief-gear.png"
-					}
+					categoryTitle={category?.title ?? "Chief Gear"}
+					categoryIcon={category?.icon ?? "/category/chief-gear.webp"}
 					name={result.gear}
 					subtitle={`${result.fromLevel} → ${result.toLevel}`}
 					highlightLabel="SvS Points"
-					highlightValue={formatSvs(
-						result.svsPoints,
-					)}
+					highlightValue={formatSvs(result.svsPoints)}
 					createdAt={history?.createdAt}
 					updatedAt={history?.updatedAt}
 					sections={resultSections}
@@ -379,9 +313,7 @@ export default function GearResult({
 				>
 					<Plus className="size-5" />
 
-					<span className="text-base font-medium">
-						Add more items
-					</span>
+					<span className="text-base font-medium">Add more items</span>
 				</button>
 			)}
 		</div>

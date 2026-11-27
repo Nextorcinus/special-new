@@ -165,7 +165,7 @@ export default function GearTotalResult({
 		<CalculatorResult
 			title={title}
 			categoryTitle={category?.title ?? "Chief Gear"}
-			categoryIcon={category?.icon ?? "/category/chief-gear.png"}
+			categoryIcon={category?.icon ?? "/category/chief-gear.webp"}
 			name={createGearSummary(items)}
 			subtitle={createUpgradeSubtitle(items)}
 			highlightLabel="Total SvS Points"
@@ -190,19 +190,19 @@ export default function GearTotalResult({
 						{
 							id: "attack",
 							label: "Attack",
-							icon: "/icons/attack.png",
+							icon: "/icons/attack.webp",
 							value: formatStat(totalAttackIncrease),
 						},
 						{
 							id: "defense",
 							label: "Defense",
-							icon: "/icons/defense.png",
+							icon: "/icons/defense.webp",
 							value: formatStat(totalDefenseIncrease),
 						},
 						{
 							id: "deployment-capacity",
 							label: "Deployment Capacity",
-							icon: "/icons/deployment.png",
+							icon: "/icons/deployment.webp",
 							value: formatDeployment(totalDeploymentIncrease),
 						},
 					],

@@ -163,7 +163,7 @@ export default function ResearchResult({
 			<CalculatorResult
 				title={title}
 				categoryTitle={category?.title ?? "Research"}
-				categoryIcon={category?.icon ?? "/category/research.png"}
+				categoryIcon={category?.icon ?? "/category/research.webp"}
 				name={result.research ?? "-"}
 				subtitle={subtitle}
 				highlightValue={formatPower(result.power)}
@@ -179,13 +179,13 @@ export default function ResearchResult({
 							{
 								id: "total-time",
 								label: "Total",
-								icon: "/icons/totalTime.png",
+								icon: "/icons/totalTime.webp",
 								value: formatDuration(result.time.total),
 							},
 							{
 								id: "reduced-time",
 								label: "Reduced",
-								icon: "/icons/reducedTime.png",
+								icon: "/icons/reducedTime.webp",
 								value: formatDuration(result.time.final),
 								valueClassName: hasTimeReduction
 									? "text-green-400"
@@ -213,14 +213,14 @@ export default function ResearchResult({
 							{
 								id: "power",
 								label: "Power",
-								icon: "/icons/power.png",
+								icon: "/icons/power.webp",
 								value: formatPower(result.power),
 								valueClassName: "text-green-400",
 							},
 							{
 								id: "buff",
 								label: "Buff",
-								icon: "/icons/Buff.png",
+								icon: "/icons/Buff.webp",
 								value: formatBuffs(result.buffs),
 							},
 						],
@@ -233,19 +233,19 @@ export default function ResearchResult({
 							{
 								id: "research-speed",
 								label: "Research Speed",
-								icon: "/category/research.png",
+								icon: "/category/research.webp",
 								value: formatBonus(result.time.researchSpeed),
 							},
 							{
 								id: "vice-president",
 								label: "Vice President",
-								icon: "/icons/Vice-President.png",
+								icon: "/icons/Vice-President.webp",
 								value: formatBonus(result.time.vpBonus),
 							},
 							{
 								id: "president-skill",
 								label: "President Skill",
-								icon: "/icons/President-Skill.png",
+								icon: "/icons/President-Skill.webp",
 								value: result.time.presidentSkill
 									? formatBonus(result.time.presidentBonus)
 									: "Off",
@@ -253,7 +253,7 @@ export default function ResearchResult({
 							{
 								id: "agnes-skill",
 								label: "Agnes Skill",
-								icon: "/icons/Agnes-Skill.png",
+								icon: "/icons/Agnes-Skill.webp",
 								value: formatAgnes(result.time.agnesHours),
 							},
 						],

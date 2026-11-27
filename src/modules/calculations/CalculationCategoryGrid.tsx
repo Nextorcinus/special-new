@@ -4,13 +4,13 @@ const CALCULATION_CATEGORIES = [
 	{
 		id: "alliance-showdown",
 		title: "Alliance Showdown",
-		icon: "/icons/alliance-showdown.png",
+		icon: "/icons/alliance-showdown.webp",
 		href: "/calculations/alliance-showdown",
 	},
 	{
 		id: "svs",
 		title: "SvS",
-		icon: "/icons/SVS.png",
+		icon: "/icons/SVS.webp",
 		href: "/calculations/svs",
 	},
 ];

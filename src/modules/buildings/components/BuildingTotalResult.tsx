@@ -53,7 +53,7 @@ export default function BuildingTotalResult({
 		<CalculatorResult
 			title="Total Result"
 			categoryTitle={category?.title ?? "Buildings"}
-			categoryIcon={category?.icon ?? "/category/building-upgrade.png"}
+			categoryIcon={category?.icon ?? "/category/building-upgrade.webp"}
 			name={`${items.length} Building${items.length > 1 ? "s" : ""}`}
 			highlightLabel="Total SvS"
 			highlightValue={`+${formatNumber(totalSvs)}`}
@@ -83,13 +83,13 @@ export default function BuildingTotalResult({
 						{
 							id: "total",
 							label: "Total",
-							icon: "/icons/totalTime.png",
+							icon: "/icons/totalTime.webp",
 							value: formatDuration(totalOriginal),
 						},
 						{
 							id: "reduced",
 							label: "Reduced",
-							icon: "/icons/reducedTime.png",
+							icon: "/icons/reducedTime.webp",
 							value: formatDuration(totalReduced),
 						},
 					],

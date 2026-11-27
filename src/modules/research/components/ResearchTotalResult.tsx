@@ -1,11 +1,6 @@
 "use client";
 
-import {
-	BriefcaseBusiness,
-	Clock3,
-	Sparkles,
-	Zap,
-} from "lucide-react";
+import { BriefcaseBusiness, Clock3, Sparkles, Zap } from "lucide-react";
 
 import CalculatorResult from "@/components/calculator/CalculatorResult";
 import {
@@ -17,10 +12,7 @@ import type { ResourceKey } from "@/config/resources";
 import type { CalculationHistoryEntry } from "@/features/inventory/store/history/types";
 import { formatDuration } from "@/lib/time";
 
-import type {
-	ResearchCalculationResult,
-	ResearchFormValues,
-} from "../type";
+import type { ResearchCalculationResult, ResearchFormValues } from "../type";
 
 type ResearchHistoryEntry = CalculationHistoryEntry<
 	ResearchFormValues,
@@ -101,28 +93,20 @@ function formatHours(value: unknown): string {
 	return `-${formatNumber(number)}h`;
 }
 
-function parseResearchBuff(
-	value: string,
-): ParsedResearchBuff | null {
+function parseResearchBuff(value: string): ParsedResearchBuff | null {
 	const normalizedValue = value.trim();
 
 	if (!normalizedValue) {
 		return null;
 	}
 
-	const match = normalizedValue.match(
-		/^([+-]?\s*[\d,.]+)\s*(%)?\s*(.*)$/,
-	);
+	const match = normalizedValue.match(/^([+-]?\s*[\d,.]+)\s*(%)?\s*(.*)$/);
 
 	if (!match) {
 		return null;
 	}
 
-	const numericValue = Number(
-		match[1]
-			.replace(/\s/g, "")
-			.replace(/,/g, ""),
-	);
+	const numericValue = Number(match[1].replace(/\s/g, "").replace(/,/g, ""));
 
 	if (!Number.isFinite(numericValue)) {
 		return null;
@@ -135,10 +119,7 @@ function parseResearchBuff(
 	};
 }
 
-function formatResearchBuffValue(
-	value: number,
-	isPercent: boolean,
-): string {
+function formatResearchBuffValue(value: number, isPercent: boolean): string {
 	const formattedValue = value.toLocaleString("en-US", {
 		minimumFractionDigits: 0,
 		maximumFractionDigits: 2,
@@ -147,13 +128,8 @@ function formatResearchBuffValue(
 	return `+${formattedValue}${isPercent ? "%" : ""}`;
 }
 
-function aggregateResearchBuffs(
-	items: ResearchHistoryEntry[],
-): string[] {
-	const groupedBuffs = new Map<
-		string,
-		ParsedResearchBuff
-	>();
+function aggregateResearchBuffs(items: ResearchHistoryEntry[]): string[] {
+	const groupedBuffs = new Map<string, ParsedResearchBuff>();
 
 	const unmatchedBuffs = new Set<string>();
 
@@ -177,8 +153,7 @@ function aggregateResearchBuffs(
 				parsed.label.toLowerCase(),
 			].join(":");
 
-			const existingBuff =
-				groupedBuffs.get(groupKey);
+			const existingBuff = groupedBuffs.get(groupKey);
 
 			if (existingBuff) {
 				existingBuff.value += parsed.value;
@@ -191,39 +166,21 @@ function aggregateResearchBuffs(
 		}
 	}
 
-	const calculatedBuffs = Array.from(
-		groupedBuffs.values(),
-	).map((buff) => {
-		const formattedValue =
-			formatResearchBuffValue(
-				buff.value,
-				buff.isPercent,
-			);
+	const calculatedBuffs = Array.from(groupedBuffs.values()).map((buff) => {
+		const formattedValue = formatResearchBuffValue(buff.value, buff.isPercent);
 
-		return buff.label
-			? `${formattedValue} ${buff.label}`
-			: formattedValue;
+		return buff.label ? `${formattedValue} ${buff.label}` : formattedValue;
 	});
 
-	return [
-		...calculatedBuffs,
-		...Array.from(unmatchedBuffs),
-	];
+	return [...calculatedBuffs, ...Array.from(unmatchedBuffs)];
 }
 
-function getResearchNames(
-	items: ResearchHistoryEntry[],
-): string[] {
+function getResearchNames(items: ResearchHistoryEntry[]): string[] {
 	return Array.from(
 		new Set(
 			items
-				.map((item) =>
-					item.result?.research?.trim(),
-				)
-				.filter(
-					(value): value is string =>
-						Boolean(value),
-				),
+				.map((item) => item.result?.research?.trim())
+				.filter((value): value is string => Boolean(value)),
 		),
 	);
 }
@@ -232,55 +189,36 @@ export default function ResearchTotalResult({
 	items,
 	title = "Total Result",
 }: ResearchTotalResultProps) {
-	const category = NAVIGATION.find(
-		(item) => item.id === "research",
-	);
+	const category = NAVIGATION.find((item) => item.id === "research");
 
 	const resources = RESOURCE_KEYS.reduce(
 		(total, key) => {
-			total[key] = sumNumber(
-				items,
-				(item) =>
-					item.result?.resources?.[key],
-			);
+			total[key] = sumNumber(items, (item) => item.result?.resources?.[key]);
 
 			return total;
 		},
 		{} as Record<ResourceKey, number>,
 	);
 
-
-
-	const totalPower = sumNumber(
-		items,
-		(item) => item.result?.power,
-	);
+	const totalPower = sumNumber(items, (item) => item.result?.power);
 
 	const totalOriginalTime = sumNumber(
 		items,
 		(item) => item.result?.time?.total,
 	);
 
-	const totalFinalTime = sumNumber(
-		items,
-		(item) => item.result?.time?.final,
-	);
+	const totalFinalTime = sumNumber(items, (item) => item.result?.time?.final);
 
 	const totalResearchSpeed = sumNumber(
 		items,
-		(item) =>
-			item.result?.time?.researchSpeed,
+		(item) => item.result?.time?.researchSpeed,
 	);
 
-	const totalVpBonus = sumNumber(
-		items,
-		(item) => item.result?.time?.vpBonus,
-	);
+	const totalVpBonus = sumNumber(items, (item) => item.result?.time?.vpBonus);
 
 	const totalPresidentBonus = sumNumber(
 		items,
-		(item) =>
-			item.result?.time?.presidentBonus,
+		(item) => item.result?.time?.presidentBonus,
 	);
 
 	const totalAgnesHours = sumNumber(
@@ -288,57 +226,40 @@ export default function ResearchTotalResult({
 		(item) => item.result?.time?.agnesHours,
 	);
 
-
 	const buffs = aggregateResearchBuffs(items);
 	const researchNames = getResearchNames(items);
 
-	const hasTimeReduction =
-		totalOriginalTime !== totalFinalTime;
+	const hasTimeReduction = totalOriginalTime !== totalFinalTime;
 
-	const { createResourceItem } =
-		useCompareResources(resources);
+	const { createResourceItem } = useCompareResources(resources);
 
 	const resourceItems = [
-		...(resources.Meat > 0
-			? [createResourceItem("Meat")]
-			: []),
+		...(resources.Meat > 0 ? [createResourceItem("Meat")] : []),
 
-		...(resources.Wood > 0
-			? [createResourceItem("Wood")]
-			: []),
+		...(resources.Wood > 0 ? [createResourceItem("Wood")] : []),
 
-		...(resources.Coal > 0
-			? [createResourceItem("Coal")]
-			: []),
+		...(resources.Coal > 0 ? [createResourceItem("Coal")] : []),
 
-		...(resources.Iron > 0
-			? [createResourceItem("Iron")]
-			: []),
+		...(resources.Iron > 0 ? [createResourceItem("Iron")] : []),
 
-			...(resources.Steel > 0
-	? [createResourceItem("Steel")]
-	: []),
+		...(resources.Steel > 0 ? [createResourceItem("Steel")] : []),
 
-		...(resources.Crystal > 0
-			? [createResourceItem("Crystal")]
-			: []),
+		...(resources.Crystal > 0 ? [createResourceItem("Crystal")] : []),
 
-		...(resources.RFC > 0
-			? [createResourceItem("RFC")]
-			: []),
+		...(resources.RFC > 0 ? [createResourceItem("RFC")] : []),
 	];
 
 	const timeItems = [
 		{
 			id: "total-time",
 			label: "Total",
-			icon: "/icons/totalTime.png",
+			icon: "/icons/totalTime.webp",
 			value: formatDuration(totalOriginalTime),
 		},
 		{
 			id: "reduced-time",
 			label: "Reduced",
-			icon: "/icons/reducedTime.png",
+			icon: "/icons/reducedTime.webp",
 			value: formatDuration(totalFinalTime),
 			valueClassName: hasTimeReduction
 				? "text-green-400"
@@ -346,57 +267,50 @@ export default function ResearchTotalResult({
 		},
 	];
 
-const researchBonusItems = [
-	{
-		id: "power",
-		label: "Power",
-		icon: "/icons/power.png",
-		value: formatPower(totalPower),
-		valueClassName: "text-green-400",
-	},
-	{
-		id: "buff",
-		label: "Buff",
-		icon: "/icons/Buff.png",
-		value:
-			buffs.length > 0
-				? buffs.join("\n")
-				: "No Buff",
-		valueClassName:
-			buffs.length > 0
-				? "whitespace-pre-line text-white"
-				: "text-[var(--sl-text-muted)]",
-	},
-];
+	const researchBonusItems = [
+		{
+			id: "power",
+			label: "Power",
+			icon: "/icons/power.webp",
+			value: formatPower(totalPower),
+			valueClassName: "text-green-400",
+		},
+		{
+			id: "buff",
+			label: "Buff",
+			icon: "/icons/Buff.webp",
+			value: buffs.length > 0 ? buffs.join("\n") : "No Buff",
+			valueClassName:
+				buffs.length > 0
+					? "whitespace-pre-line text-white"
+					: "text-[var(--sl-text-muted)]",
+		},
+	];
 
 	const configurationItems = [
 		{
 			id: "research-speed",
 			label: "Research Speed",
-			icon: "/category/research.png",
-			value: formatBonus(
-				totalResearchSpeed,
-			),
+			icon: "/category/research.webp",
+			value: formatBonus(totalResearchSpeed),
 		},
 		{
 			id: "vp-bonus",
 			label: "Vice President",
-			icon: "/icons/Vice-President.png",
+			icon: "/icons/Vice-President.webp",
 			value: formatBonus(totalVpBonus),
 		},
-		
+
 		{
 			id: "president-bonus",
 			label: "President Bonus",
-			icon: "/icons/President-Skill.png",
-			value: formatBonus(
-				totalPresidentBonus,
-			),
+			icon: "/icons/President-Skill.webp",
+			value: formatBonus(totalPresidentBonus),
 		},
 		{
 			id: "agnes-skill",
 			label: "Agnes Skill",
-			icon: "/icons/Agnes-Skill.png",
+			icon: "/icons/Agnes-Skill.webp",
 			value: formatHours(totalAgnesHours),
 		},
 	];
@@ -406,13 +320,8 @@ const researchBonusItems = [
 	return (
 		<CalculatorResult
 			title={title}
-			categoryTitle={
-				category?.title ?? "Research"
-			}
-			categoryIcon={
-				category?.icon ??
-				"/category/research.png"
-			}
+			categoryTitle={category?.title ?? "Research"}
+			categoryIcon={category?.icon ?? "/category/research.webp"}
 			name={
 				researchNames.length === 1
 					? researchNames[0]
@@ -436,11 +345,7 @@ const researchBonusItems = [
 				{
 					id: "resources",
 					title: "Base Resources",
-					icon: (
-						<BriefcaseBusiness
-							size={18}
-						/>
-					),
+					icon: <BriefcaseBusiness size={18} />,
 					items: resourceItems,
 				},
 				{

@@ -17,10 +17,10 @@ interface ExpertsResultProps {
  * ========================================================= */
 
 const ICONS = {
-	affinity: "/icons/compass.png",
-	sigils: "/icons/sigils.png",
-	books: "/icons/books.png",
-	learning: "/icons/learning_speedup.png",
+	affinity: "/icons/compass.webp",
+	sigils: "/icons/sigils.webp",
+	books: "/icons/books.webp",
+	learning: "/icons/learning_speedup.webp",
 } as const;
 
 /* =========================================================
@@ -592,27 +592,21 @@ export function ExpertsResult({ result }: ExpertsResultProps) {
 			{/* =================================================
 			    RESOURCE TOTALS
 			    ================================================= */}
-				<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-					<ResourceCard
-						label="Affinity"
-						resource={result.affinity}
-					/>
+			<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+				<ResourceCard label="Affinity" resource={result.affinity} />
 
-					<ResourceCard
-						label="General Sigils"
-						resource={result.generalSigils}
-					/>
+				<ResourceCard label="General Sigils" resource={result.generalSigils} />
 
-					<ResourceCard
-						label="Books of Knowledge"
-						resource={result.booksOfKnowledge}
-					/>
+				<ResourceCard
+					label="Books of Knowledge"
+					resource={result.booksOfKnowledge}
+				/>
 
-					<ResourceCard
-						label="Learning Speedup"
-						resource={result.learningSpeedup}
-					/>
-				</div>
+				<ResourceCard
+					label="Learning Speedup"
+					resource={result.learningSpeedup}
+				/>
+			</div>
 
 			{/* =================================================
 			    EXPERT BREAKDOWN

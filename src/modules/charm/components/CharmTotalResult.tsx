@@ -33,10 +33,7 @@ type TroopStatTotal = {
 	health: number;
 };
 
-type TroopStatMap = Record<
-	CharmTroopType,
-	TroopStatTotal
->;
+type TroopStatMap = Record<CharmTroopType, TroopStatTotal>;
 
 const RESOURCE_KEYS: Array<keyof CharmResourceMap> = [
 	"Guide",
@@ -107,13 +104,9 @@ function formatStat(value: unknown): string {
 	})}%`;
 }
 
-function createUpgradeSubtitle(
-	items: CharmHistoryEntry[],
-): string {
+function createUpgradeSubtitle(items: CharmHistoryEntry[]): string {
 	const validItems = items.filter(
-		(item) =>
-			Boolean(item.result?.fromLevel) &&
-			Boolean(item.result?.toLevel),
+		(item) => Boolean(item.result?.fromLevel) && Boolean(item.result?.toLevel),
 	);
 
 	if (validItems.length === 0) {
@@ -129,9 +122,7 @@ function createUpgradeSubtitle(
 	return `${validItems.length} upgrade items`;
 }
 
-function getTroopType(
-	result?: CharmCalculationResult,
-): CharmTroopType | null {
+function getTroopType(result?: CharmCalculationResult): CharmTroopType | null {
 	if (!result) {
 		return null;
 	}
@@ -147,9 +138,7 @@ function getTroopType(
 	return null;
 }
 
-function calculateTroopStats(
-	items: CharmHistoryEntry[],
-): TroopStatMap {
+function calculateTroopStats(items: CharmHistoryEntry[]): TroopStatMap {
 	return items.reduce<TroopStatMap>(
 		(total, item) => {
 			const result = item.result;
@@ -159,31 +148,17 @@ function calculateTroopStats(
 				return total;
 			}
 
-			const power = Number(
-				result.stats?.powerIncrease ?? 0,
-			);
+			const power = Number(result.stats?.powerIncrease ?? 0);
 
-			const lethality = Number(
-				result.stats?.lethalityIncrease ?? 0,
-			);
+			const lethality = Number(result.stats?.lethalityIncrease ?? 0);
 
-			const health = Number(
-				result.stats?.healthIncrease ?? 0,
-			);
+			const health = Number(result.stats?.healthIncrease ?? 0);
 
-			total[troopType].power += Number.isFinite(power)
-				? power
-				: 0;
+			total[troopType].power += Number.isFinite(power) ? power : 0;
 
-			total[troopType].lethality += Number.isFinite(
-				lethality,
-			)
-				? lethality
-				: 0;
+			total[troopType].lethality += Number.isFinite(lethality) ? lethality : 0;
 
-			total[troopType].health += Number.isFinite(health)
-				? health
-				: 0;
+			total[troopType].health += Number.isFinite(health) ? health : 0;
 
 			return total;
 		},
@@ -201,24 +176,14 @@ function calculateTroopStats(
 	);
 }
 
-function createTroopStatSections(
-	troopStats: TroopStatMap,
-) {
-	const troopTypes: CharmTroopType[] = [
-		"Infantry",
-		"Lancer",
-		"Marksman",
-	];
+function createTroopStatSections(troopStats: TroopStatMap) {
+	const troopTypes: CharmTroopType[] = ["Infantry", "Lancer", "Marksman"];
 
 	return troopTypes
 		.filter((troopType) => {
 			const stats = troopStats[troopType];
 
-			return (
-				stats.power !== 0 ||
-				stats.lethality !== 0 ||
-				stats.health !== 0
-			);
+			return stats.power !== 0 || stats.lethality !== 0 || stats.health !== 0;
 		})
 		.map((troopType) => {
 			const stats = troopStats[troopType];
@@ -231,19 +196,19 @@ function createTroopStatSections(
 					{
 						id: `${troopId}-lethality`,
 						label: "Lethality",
-						icon: "/icons/lethality.png",
+						icon: "/icons/lethality.webp",
 						value: formatStat(stats.lethality),
 					},
 					{
 						id: `${troopId}-health`,
 						label: "Health",
-						icon: "/icons/health.png",
+						icon: "/icons/health.webp",
 						value: formatStat(stats.health),
 					},
 					{
 						id: `${troopId}-power`,
 						label: "Power",
-						icon: "/icons/power.png",
+						icon: "/icons/power.webp",
 						value: formatPower(stats.power),
 					},
 				],
@@ -255,9 +220,7 @@ export default function CharmTotalResult({
 	items,
 	title = "Total Result",
 }: CharmTotalResultProps) {
-	const category = NAVIGATION.find(
-		(item) => item.id === "charm",
-	);
+	const category = NAVIGATION.find((item) => item.id === "charm");
 
 	const resources = sumResourceMap(
 		items,
@@ -275,17 +238,12 @@ export default function CharmTotalResult({
 		(item) => item.result?.valeriaBonusPoints,
 	);
 
-	const totalSvsPoints = sumField(
-		items,
-		(item) => item.result?.svsPoints,
-	);
+	const totalSvsPoints = sumField(items, (item) => item.result?.svsPoints);
 
 	const troopStats = calculateTroopStats(items);
-	const troopStatSections =
-		createTroopStatSections(troopStats);
+	const troopStatSections = createTroopStatSections(troopStats);
 
-	const { createResourceItem } =
-		useCompareResources(resources);
+	const { createResourceItem } = useCompareResources(resources);
 
 	const firstItem = items[0];
 	const lastItem = items.at(-1);
@@ -293,13 +251,8 @@ export default function CharmTotalResult({
 	return (
 		<CalculatorResult
 			title={title}
-			categoryTitle={
-				category?.title ?? "Chief Charm"
-			}
-			categoryIcon={
-				category?.icon ??
-				"/category/chief-charm.png"
-			}
+			categoryTitle={category?.title ?? "Chief Charm"}
+			categoryIcon={category?.icon ?? "/category/chief-charm.webp"}
 			name={`${items.length} Chief Charm Upgrades`}
 			subtitle={createUpgradeSubtitle(items)}
 			highlightLabel="Total SvS Points"
@@ -324,18 +277,14 @@ export default function CharmTotalResult({
 						{
 							id: "base-svs-points",
 							label: "Base SvS Points",
-							icon: "/icons/svs.png",
-							value: formatSvs(
-								totalBaseSvsPoints,
-							),
+							icon: "/icons/svs.webp",
+							value: formatSvs(totalBaseSvsPoints),
 						},
 						{
 							id: "valeria-bonus-points",
 							label: "Bonus SvS Points",
-							icon: "/icons/valeria.png",
-							value: formatSvs(
-								totalValeriaBonusPoints,
-							),
+							icon: "/icons/valeria.webp",
+							value: formatSvs(totalValeriaBonusPoints),
 						},
 					],
 				},
